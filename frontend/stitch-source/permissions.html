@@ -1,0 +1,671 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Permissions &amp; Information Sharing — LOOPBACK Student Support Engine</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#F7F8F5',
+        'forest-green': '#244E45',
+        'pale-mint': '#DCEBE4',
+        'warm-sand': '#D6AE76',
+        'dark-ink': '#28332F',
+        'primary': '#244E45',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#08372F',
+        'primary-container': '#DCEBE4',
+        'on-primary-container': '#08372F',
+        'secondary': '#3C665C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF3EF',
+        'on-secondary-container': '#244E45',
+        'tertiary': '#D6AE76',
+        'on-tertiary': '#291800',
+        'tertiary-container': '#FFEEDB',
+        'on-tertiary-container': '#442B00',
+        'surface': '#F7F8F5',
+        'on-surface': '#28332F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF3EF',
+        'surface-container': '#E7F4ED',
+        'on-surface-variant': '#55615C',
+        'outline': '#8A928F',
+        'outline-variant': '#DCE4E0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '128px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'path-draw': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'path-draw': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'path-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/30 lg:hidden"></div>
+
+    <!-- Left Application Sidebar (Shared Engine Shell) -->
+    <aside id="engine-sidebar" aria-label="Engine navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:min-h-[1024px] lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="px-gutter-lg py-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <a href="/" class="flex flex-col gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <div class="inline-flex items-center gap-2.5">
+              <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 5C10.8203 5 5 10.8203 5 18C5 25.1797 10.8203 31 18 31C23.2 31 27.68 27.94 29.75 23.5" stroke="#244E45" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M18 11C21.866 11 25 14.134 25 18C25 21.866 21.866 25 18 25C14.134 25 11 21.866 11 18" stroke="#244E45" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M31 18C31 12.6 27.7 7.98 23 6.02" stroke="#D6AE76" stroke-width="2.5" stroke-linecap="round"></path>
+                <circle cx="18" cy="18" r="2.75" fill="#244E45"></circle>
+                <circle cx="30" cy="23.5" r="2.25" fill="#D6AE76"></circle>
+              </svg>
+              <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">LOOPBACK</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-variant tracking-wider uppercase" data-design-text-token="label-sm">STUDENT SUPPORT ENGINE</span>
+          </a>
+
+          <button id="sidebar-close-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Stage Navigation -->
+        <nav class="p-gutter-md flex flex-col gap-gutter-xs" aria-label="Workflow stages">
+          <a href="/engine/intake" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm tabular-nums text-on-surface-variant" data-design-text-token="label-sm">01</span>
+              <span data-design-text-token="label-lg">Understand</span>
+            </span>
+          </a>
+
+          <a href="/engine/permissions" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm tabular-nums text-primary" data-design-text-token="label-sm">02</span>
+              <span data-design-text-token="label-lg">Permissions</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </a>
+
+          <a href="/engine/routing" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm tabular-nums text-on-surface-variant" data-design-text-token="label-sm">03</span>
+              <span data-design-text-token="label-lg">Routing</span>
+            </span>
+          </a>
+
+          <a href="/engine/follow-through" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm tabular-nums text-on-surface-variant" data-design-text-token="label-sm">04</span>
+              <span data-design-text-token="label-lg">Follow-through</span>
+            </span>
+          </a>
+        </nav>
+
+        <!-- Subtle Stage-Progress Indicator -->
+        <div class="px-gutter-lg py-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Stage progress</span>
+            <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">Stage 2 of 4</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5" aria-hidden="true">
+            <div class="h-1.5 rounded-full bg-primary"></div>
+            <div class="h-1.5 rounded-full bg-primary"></div>
+            <div class="h-1.5 rounded-full bg-outline-variant"></div>
+            <div class="h-1.5 rounded-full bg-outline-variant"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Area: Coordinator Profile & Settings -->
+      <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm px-2 py-2">
+          <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Coordinator</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Human-supervised role</span>
+          </div>
+        </div>
+
+        <a href="/engine/settings" class="flex items-center gap-gutter-sm px-2 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-md">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header (Shared Engine Shell) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="sidebar-open-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-primary-container">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+          </button>
+
+          <!-- Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Engine</span>
+            <span class="font-label text-label-md text-outline" aria-hidden="true">/</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Permissions</span>
+          </nav>
+        </div>
+
+        <!-- Case Selector, Status & Help -->
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-sm">
+            <label for="active-case-selector" class="sr-only">Active case</label>
+            <select id="active-case-selector" aria-label="Current case selector" class="rounded-full border border-outline-variant bg-surface px-3.5 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <option value>No case selected</option>
+            </select>
+          </div>
+
+          <span id="header-case-status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">
+            <span class="w-1.5 h-1.5 rounded-full bg-outline" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Consent pending</span>
+          </span>
+
+          <button id="help-guidance-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Permission boundary guidance" title="Permission guidance" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">help_outline</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-lg md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Page Header & Horizontal 4-Stage Stepper -->
+        <section class="flex flex-col gap-gutter-lg border-b border-outline-variant pb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-3xl">
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Information should follow the task, not the student everywhere.
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Review who needs access to which information before initiating any departmental referral.
+            </p>
+          </div>
+
+          <!-- Horizontal 4-Stage Stepper (Stage 2 Highlighted) -->
+          <ol aria-label="Case workflow stages" class="grid grid-cols-2 md:grid-cols-4 gap-gutter-sm">
+            <li class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface">
+              <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Understand</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-primary-container border border-primary/20 text-on-primary-container">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">2</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Permissions</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface-variant">
+              <span class="w-6 h-6 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">3</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Routing</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface-variant">
+              <span class="w-6 h-6 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">4</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Follow-through</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Help Guidance Callout (Toggleable) -->
+        <aside id="help-guidance-panel" hidden class="rounded-lg bg-secondary-container border border-outline-variant p-gutter-lg flex items-start justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-body-lg text-primary shrink-0 mt-0.5" aria-hidden="true">shield_lock</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Responsible data handling rules</p>
+              <p class="font-body text-body-sm text-on-secondary-container text-pretty" data-design-text-token="body-sm">
+                Coordinators can request student consent but cannot manufacture or override consent on a student&#39;s behalf. Restricted fields are automatically excluded from departmental previews until verified consent is recorded.
+              </p>
+            </div>
+          </div>
+          <button id="help-guidance-close" type="button" aria-label="Dismiss guidance" class="text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </button>
+        </aside>
+
+        <!-- Case Context Strip -->
+        <section aria-label="Current case context" class="bg-surface-container-lowest border border-outline-variant rounded-lg px-gutter-lg py-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Case reference</span>
+              <span id="context-case-ref" class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                No active case selected
+              </span>
+            </div>
+            <p id="context-problem-summary" class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Structured problem summary will appear here once a verified case is loaded from Stage 1.
+            </p>
+          </div>
+
+          <a href="/engine/intake" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-surface border border-outline-variant font-label text-label-md text-primary hover:bg-primary-container transition-colors duration-state-change shrink-0 w-fit">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Return to Understand</span>
+          </a>
+        </section>
+
+        <!-- Consent Status Panel + Consent Agent Activity -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Consent Status Panel -->
+          <section aria-labelledby="consent-status-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="xl:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">verified_user</span>
+                </div>
+                <div class="flex flex-col">
+                  <h2 id="consent-status-heading" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">
+                    Student consent status
+                  </h2>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                    Recorded directly from student authorization—never coordinator-manufactured.
+                  </p>
+                </div>
+              </div>
+
+              <span id="overall-consent-badge" class="px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">
+                Awaiting verification
+              </span>
+            </header>
+
+            <!-- Consent Metadata Grid (Empty / Backend-populated) -->
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="rounded-lg border border-outline-variant bg-surface p-gutter-md flex flex-col gap-1">
+                <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Overall consent status</dt>
+                <dd class="font-body text-body-md text-on-surface" data-design-text-token="body-md">No consent record retrieved</dd>
+              </div>
+              <div class="rounded-lg border border-outline-variant bg-surface p-gutter-md flex flex-col gap-1">
+                <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Permission source</dt>
+                <dd class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pending student authorization</dd>
+              </div>
+              <div class="rounded-lg border border-outline-variant bg-surface p-gutter-md flex flex-col gap-1">
+                <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Consent date &amp; timestamp</dt>
+                <dd class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">—</dd>
+              </div>
+              <div class="rounded-lg border border-outline-variant bg-surface p-gutter-md flex flex-col gap-1">
+                <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Scope &amp; expiry / withdrawal</dt>
+                <dd class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Not yet scoped</dd>
+              </div>
+            </dl>
+
+            <!-- Explicit 5-State Consent Distinction Legend -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Recognized permission states</span>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Permission requested</span>
+                <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Permission granted</span>
+                <span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Permission denied</span>
+                <span class="px-2.5 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Permission expired</span>
+                <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Permission awaiting verification</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Consent Agent Activity Panel -->
+          <section aria-labelledby="consent-activity-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="xl:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 id="consent-activity-heading" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">
+                Consent Agent activity
+              </h2>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+                Idle
+              </span>
+            </header>
+
+            <ol class="flex flex-col gap-gutter-xs">
+              <li class="flex items-center gap-gutter-sm p-2.5 rounded-md bg-surface border border-outline-variant">
+                <span class="material-symbols-outlined text-body-md text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Permission records retrieved</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm p-2.5 rounded-md bg-surface border border-outline-variant">
+                <span class="material-symbols-outlined text-body-md text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Departmental data scopes evaluated</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm p-2.5 rounded-md bg-surface border border-outline-variant">
+                <span class="material-symbols-outlined text-body-md text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Unauthorized fields excluded</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm p-2.5 rounded-md bg-surface border border-outline-variant">
+                <span class="material-symbols-outlined text-body-md text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Missing consent identified</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm p-2.5 rounded-md bg-surface border border-outline-variant">
+                <span class="material-symbols-outlined text-body-md text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sharing plan generated</span>
+              </li>
+            </ol>
+          </section>
+        </div>
+
+        <!-- Department-Specific Sharing Matrix + Department Communication Preview -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Department-Specific Sharing Matrix -->
+          <section aria-labelledby="sharing-matrix-heading" class="xl:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+              <div class="flex flex-col gap-1">
+                <h2 id="sharing-matrix-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                  Department-specific sharing matrix
+                </h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Expand any department to inspect field-level permissions, restricted data, and missing authorizations.
+                </p>
+              </div>
+            </header>
+
+            <!-- Empty State when no case / departments loaded -->
+            <div id="departments-empty-state" class="rounded-lg border border-dashed border-outline-variant bg-surface p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">domain_verification</span>
+              </div>
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">No department scopes evaluated yet</p>
+              <p class="font-body text-body-sm text-on-surface-variant max-w-md text-pretty" data-design-text-token="body-sm">
+                Once a verified case from Stage 1 is selected, the Consent Agent will list each candidate university department with its required, permitted, and restricted information fields.
+              </p>
+            </div>
+
+            <!-- Dynamic Department Cards Container (Populated by backend API) -->
+            <div id="department-cards-container" hidden class="flex flex-col gap-gutter-md"></div>
+          </section>
+
+          <!-- Department Communication Preview -->
+          <section aria-labelledby="comm-preview-heading" class="xl:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-1 border-b border-outline-variant pb-gutter-md">
+              <h2 id="comm-preview-heading" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">
+                Department communication preview
+              </h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Exact case brief authorized for the selected department. Restricted fields never appear here.
+              </p>
+            </header>
+
+            <dl class="flex flex-col gap-gutter-sm">
+              <div class="rounded-md bg-surface border border-outline-variant p-3 flex flex-col gap-0.5">
+                <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Recipient department</dt>
+                <dd id="preview-recipient" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">No department selected</dd>
+              </div>
+              <div class="rounded-md bg-surface border border-outline-variant p-3 flex flex-col gap-0.5">
+                <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Purpose of referral</dt>
+                <dd id="preview-purpose" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Awaiting department selection</dd>
+              </div>
+              <div class="rounded-md bg-surface border border-outline-variant p-3 flex flex-col gap-1">
+                <dt class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Approved case information</dt>
+                <dd id="preview-approved-info" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Only permission-verified fields will render here.</dd>
+              </div>
+              <div class="rounded-md bg-error-container/50 border border-outline-variant p-3 flex flex-col gap-1">
+                <dt class="font-label text-label-sm text-on-error-container" data-design-text-token="label-sm">Excluded or redacted information</dt>
+                <dd id="preview-redacted-info" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Restricted or unconsented fields are withheld by default.</dd>
+              </div>
+              <div class="rounded-md bg-surface border border-outline-variant p-3 flex flex-col gap-1">
+                <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Authorized attachments</dt>
+                <dd id="preview-attachments" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">None authorized</dd>
+              </div>
+            </dl>
+
+            <!-- Editable Coordinator Framing Note (Bounded by permission wall) -->
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+              <label for="preview-coordinator-note" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+                Coordinator referral note (editable within permission scope)
+              </label>
+              <textarea id="preview-coordinator-note" rows="3" disabled placeholder="Select a department with verified permissions to draft a scoped referral note..." class="w-full rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-60"></textarea>
+            </div>
+          </section>
+        </div>
+
+        <!-- Document and Clarification Centre -->
+        <section aria-labelledby="document-centre-heading" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h2 id="document-centre-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Document and clarification centre
+              </h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Manage required supporting documents and permission clarifications. Access remains scoped per department.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button id="request-doc-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2 rounded-full bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Request document</span>
+              </button>
+              <button id="missing-consent-clarification-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2 rounded-full bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Request consent clarification</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <!-- Required Documents List (Empty State) -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Required documents</h3>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">States: Not provided · Uploaded · Verification required · Approved · Rejected</span>
+              </div>
+
+              <div class="rounded-lg border border-dashed border-outline-variant bg-surface p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-sm text-outline" aria-hidden="true">folder_open</span>
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">No documents required or uploaded</p>
+                <p class="font-body text-body-sm text-on-surface-variant max-w-md" data-design-text-token="body-sm">
+                  Required documents and uploaded files will appear here with their file name, file type, verification status, and scoped preview action.
+                </p>
+              </div>
+            </div>
+
+            <!-- Document Upload Area -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <h3 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Upload supporting document</h3>
+              <label for="document-file-input" class="rounded-lg border border-dashed border-outline bg-surface p-gutter-xl flex flex-col items-center text-center gap-gutter-sm cursor-pointer hover:bg-primary-container/40 transition-colors duration-state-change">
+                <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">upload_file</span>
+                </div>
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Select a file to upload</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">PDF, DOCX, or image files · Scoped to active case</span>
+                <input id="document-file-input" type="file" class="sr-only">
+              </label>
+              <p id="upload-status-note" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Final Approval Panel -->
+        <section aria-label="Permission plan approval and stage handoff" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">
+                Permission plan review &amp; handoff
+              </h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                &#34;Continue to Routing&#34; remains blocked until mandatory student permissions and document verifications are complete.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button id="action-review-plan" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded-full bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Review sharing plan</span>
+              </button>
+
+              <button id="action-request-consent" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded-full bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Request Student Consent</span>
+              </button>
+
+              <button id="action-save-changes" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded-full bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Save Changes</span>
+              </button>
+
+              <button id="action-approve-plan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change disabled:opacity-50 disabled:pointer-events-none">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                <span data-design-text-token="label-md">Approve Permission Plan</span>
+              </button>
+
+              <button id="action-continue-routing" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change disabled:opacity-50 disabled:pointer-events-none">
+                <span data-design-text-token="label-md">Continue to Routing</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="permissions-feedback-banner" role="status" aria-live="polite" hidden class="rounded-md px-gutter-md py-3 flex items-start gap-gutter-sm border">
+            <span class="material-symbols-outlined text-body-lg shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <p id="permissions-feedback-text" class="font-body text-body-sm" data-design-text-token="body-sm"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('engine-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('sidebar-open-btn');
+      var closeBtn = document.getElementById('sidebar-close-btn');
+
+      if (openBtn && sidebar && backdrop) {
+        openBtn.addEventListener('click', function () {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.removeAttribute('hidden');
+        });
+      }
+      function closeSidebar() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.add('-translate-x-full');
+        backdrop.setAttribute('hidden', '');
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      var helpBtn = document.getElementById('help-guidance-btn');
+      var helpPanel = document.getElementById('help-guidance-panel');
+      var helpClose = document.getElementById('help-guidance-close');
+      if (helpBtn && helpPanel) {
+        helpBtn.addEventListener('click', function () {
+          if (helpPanel.hasAttribute('hidden')) {
+            helpPanel.removeAttribute('hidden');
+          } else {
+            helpPanel.setAttribute('hidden', '');
+          }
+        });
+      }
+      if (helpClose && helpPanel) {
+        helpClose.addEventListener('click', function () {
+          helpPanel.setAttribute('hidden', '');
+        });
+      }
+
+      var fileInput = document.getElementById('document-file-input');
+      var uploadNote = document.getElementById('upload-status-note');
+      if (fileInput && uploadNote) {
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files.length > 0) {
+            uploadNote.textContent = 'Selected "' + fileInput.files[0].name + '" — connect an active case and backend storage endpoint to upload.';
+          }
+        });
+      }
+
+      var feedbackBanner = document.getElementById('permissions-feedback-banner');
+      var feedbackText = document.getElementById('permissions-feedback-text');
+      function showFeedback(msg) {
+        if (!feedbackBanner || !feedbackText) return;
+        feedbackText.textContent = msg;
+        feedbackBanner.className = 'rounded-md px-gutter-md py-3 flex items-start gap-gutter-sm border bg-error-container border-error text-on-error-container';
+        feedbackBanner.removeAttribute('hidden');
+      }
+
+      ['action-review-plan', 'action-request-consent', 'action-save-changes', 'request-doc-btn', 'missing-consent-clarification-btn'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', function () {
+            showFeedback('No active case is selected. Load a verified case from Stage 1 before managing consent or documents.');
+          });
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

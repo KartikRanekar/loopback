@@ -1,0 +1,26 @@
+<svg viewBox="0 0 640 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="210" y1="20" x2="210" y2="260" stroke="#DCE4E0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="450" y1="20" x2="450" y2="260" stroke="#DCE4E0" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M172 140 C 225 140, 225 56, 276 56" stroke="#244E45" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M172 140 C 225 140, 225 140, 276 140" stroke="#244E45" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M172 140 C 225 140, 225 224, 276 224" stroke="#D6AE76" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M444 56 C 482 56, 482 140, 512 140" stroke="#244E45" stroke-width="1.8" stroke-dasharray="6 6"/>
+  <path d="M444 140 C 482 140, 482 140, 512 140" stroke="#244E45" stroke-width="1.8" stroke-dasharray="6 6"/>
+  <path d="M444 224 C 482 224, 482 140, 512 140" stroke="#D6AE76" stroke-width="1.8" stroke-dasharray="6 6"/>
+  <rect x="16" y="98" width="156" height="84" rx="12" fill="#FFFFFF" stroke="#244E45" stroke-width="1.5"/>
+  <text x="32" y="128" fill="#244E45" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">VERIFIED INPUT</text>
+  <text x="32" y="148" fill="#28332F" font-family="Manrope, sans-serif" font-size="13" font-weight="600">Support</text>
+  <text x="32" y="165" fill="#28332F" font-family="Manrope, sans-serif" font-size="13" font-weight="600">Requirements</text>
+  <rect x="276" y="24" width="168" height="64" rx="10" fill="#DCEBE4" stroke="#244E45" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="292" y="48" fill="#08372F" font-family="Inter, sans-serif" font-size="10" font-weight="600">PRIMARY ROLE</text>
+  <text x="292" y="68" fill="#28332F" font-family="Manrope, sans-serif" font-size="12" font-weight="500">Awaiting recommendation</text>
+  <rect x="276" y="108" width="168" height="64" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="292" y="132" fill="#3C665C" font-family="Inter, sans-serif" font-size="10" font-weight="600">SUPPORTING ROLE</text>
+  <text x="292" y="152" fill="#55615C" font-family="Manrope, sans-serif" font-size="12" font-weight="500">Awaiting recommendation</text>
+  <rect x="276" y="192" width="168" height="64" rx="10" fill="#FFEEDB" stroke="#D6AE76" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="292" y="216" fill="#442B00" font-family="Inter, sans-serif" font-size="10" font-weight="600">CONDITIONAL / ALT</text>
+  <text x="292" y="236" fill="#442B00" font-family="Manrope, sans-serif" font-size="12" font-weight="500">If policy triggers</text>
+  <rect x="512" y="98" width="112" height="84" rx="12" fill="#244E45"/>
+  <text x="568" y="134" text-anchor="middle" fill="#DCEBE4" font-family="Inter, sans-serif" font-size="10" font-weight="600">OUTPUT</text>
+  <text x="568" y="154" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="12.5" font-weight="600">Support Plan</text>
+</svg>

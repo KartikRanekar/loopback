@@ -1,0 +1,58 @@
+<svg viewBox="0 0 480 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="478" height="418" rx="16" fill="#F7F8F5" stroke="#DCE4E0" stroke-width="1"/>
+  <line x1="240" y1="24" x2="240" y2="396" stroke="#DCE4E0" stroke-width="1" stroke-dasharray="4 6"/>
+  <line x1="24" y1="210" x2="456" y2="210" stroke="#DCE4E0" stroke-width="1" stroke-dasharray="4 6"/>
+  <path d="M96 108 C 96 56, 384 56, 384 128 C 384 210, 384 316, 286 346 C 188 376, 96 340, 96 260" stroke="#D6AE76" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path d="M126 116 C 176 116, 176 196, 212 196" stroke="#244E45" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M268 196 C 312 196, 304 126, 344 126" stroke="#244E45" stroke-width="2" stroke-linecap="round"/>
+  <path d="M268 206 C 316 206, 308 210, 344 210" stroke="#244E45" stroke-width="2" stroke-linecap="round"/>
+  <path d="M268 216 C 312 216, 304 294, 344 294" stroke="#244E45" stroke-width="2" stroke-linecap="round"/>
+  <path d="M344 304 C 292 346, 172 346, 118 272" stroke="#244E45" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="114,264 126,272 115,279" fill="#244E45"/>
+  <g>
+    <rect x="36" y="76" width="136" height="68" rx="12" fill="#FFFFFF" stroke="#244E45" stroke-width="1.5"/>
+    <circle cx="58" cy="100" r="10" fill="#DCEBE4"/>
+    <circle cx="58" cy="98" r="3.5" fill="#244E45"/>
+    <path d="M51.5 106.5C52.5 103.5 55 102.5 58 102.5C61 102.5 63.5 103.5 64.5 106.5" stroke="#244E45" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="76" y="103" fill="#28332F" font-family="Manrope, sans-serif" font-size="12.5" font-weight="600">Student</text>
+    <text x="48" y="127" fill="#55615C" font-family="Inter, sans-serif" font-size="10.5">Natural-language story</text>
+  </g>
+  <g>
+    <rect x="174" y="164" width="132" height="84" rx="14" fill="#244E45"/>
+    <circle cx="240" cy="189" r="12" fill="#DCEBE4"/>
+    <path d="M235 189L238.5 192.5L245.5 185.5" stroke="#244E45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="240" y="216" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="12.5" font-weight="600">Coordinator</text>
+    <text x="240" y="233" text-anchor="middle" fill="#DCEBE4" font-family="Inter, sans-serif" font-size="10">Permission-verified</text>
+  </g>
+  <g>
+    <circle cx="176" cy="156" r="11" fill="#FFEEDB" stroke="#D6AE76" stroke-width="1.5"/>
+    <rect x="171.5" y="154.5" width="9" height="7" rx="1.5" stroke="#442B00" stroke-width="1.3"/>
+    <path d="M173.5 154.5V152.5C173.5 151.1 174.6 150 176 150C177.4 150 178.5 151.1 178.5 152.5V154.5" stroke="#442B00" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="336" y="96" width="116" height="54" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5"/>
+    <circle cx="352" cy="116" r="5" fill="#DCEBE4" stroke="#244E45" stroke-width="1.5"/>
+    <text x="364" y="120" fill="#28332F" font-family="Manrope, sans-serif" font-size="11.5" font-weight="600">Advising</text>
+    <text x="348" y="137" fill="#55615C" font-family="Inter, sans-serif" font-size="9.5">Scoped context</text>
+  </g>
+  <g>
+    <rect x="336" y="182" width="116" height="54" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5"/>
+    <circle cx="352" cy="202" r="5" fill="#DCEBE4" stroke="#244E45" stroke-width="1.5"/>
+    <text x="364" y="206" fill="#28332F" font-family="Manrope, sans-serif" font-size="11.5" font-weight="600">Financial Aid</text>
+    <text x="348" y="223" fill="#55615C" font-family="Inter, sans-serif" font-size="9.5">Tracked handoff</text>
+  </g>
+  <g>
+    <rect x="336" y="268" width="116" height="54" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5"/>
+    <circle cx="352" cy="288" r="5" fill="#FFEEDB" stroke="#D6AE76" stroke-width="1.5"/>
+    <text x="364" y="292" fill="#28332F" font-family="Manrope, sans-serif" font-size="11.5" font-weight="600">Student Care</text>
+    <text x="348" y="309" fill="#55615C" font-family="Inter, sans-serif" font-size="9.5">Follow-up active</text>
+  </g>
+  <g>
+    <rect x="36" y="202" width="116" height="60" rx="12" fill="#DCEBE4" stroke="#244E45" stroke-width="1.5"/>
+    <text x="50" y="227" fill="#08372F" font-family="Manrope, sans-serif" font-size="11.5" font-weight="600">Verified Outcome</text>
+    <text x="50" y="245" fill="#244E45" font-family="Inter, sans-serif" font-size="10">Loop closed</text>
+  </g>
+  <rect x="136" y="366" width="208" height="28" rx="14" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1"/>
+  <circle cx="152" cy="380" r="3.5" fill="#D6AE76"/>
+  <text x="163" y="384" fill="#55615C" font-family="Inter, sans-serif" font-size="10.5" font-weight="500">Continuous ownership until resolved</text>
+</svg>

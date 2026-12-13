@@ -1,0 +1,763 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Follow-through &amp; Resolution — LOOPBACK Student Support Engine</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#F7F8F5',
+        'forest-green': '#244E45',
+        'pale-mint': '#DCEBE4',
+        'warm-sand': '#D6AE76',
+        'dark-ink': '#28332F',
+        'primary': '#244E45',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#08372F',
+        'primary-container': '#DCEBE4',
+        'on-primary-container': '#08372F',
+        'secondary': '#3C665C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF3EF',
+        'on-secondary-container': '#244E45',
+        'tertiary': '#D6AE76',
+        'on-tertiary': '#291800',
+        'tertiary-container': '#FFEEDB',
+        'on-tertiary-container': '#442B00',
+        'surface': '#F7F8F5',
+        'on-surface': '#28332F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF3EF',
+        'surface-container': '#E7F4ED',
+        'on-surface-variant': '#55615C',
+        'outline': '#8A928F',
+        'outline-variant': '#DCE4E0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '128px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'path-draw': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'path-draw': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'path-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/30 lg:hidden"></div>
+
+    <!-- Left Application Sidebar (Shared Engine Shell) -->
+    <aside id="engine-sidebar" aria-label="Engine navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:min-h-[1024px] lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="px-gutter-lg py-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <a href="/" class="flex flex-col gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <div class="inline-flex items-center gap-2.5">
+              <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 5C10.8203 5 5 10.8203 5 18C5 25.1797 10.8203 31 18 31C23.2 31 27.68 27.94 29.75 23.5" stroke="#244E45" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M18 11C21.866 11 25 14.134 25 18C25 21.866 21.866 25 18 25C14.134 25 11 21.866 11 18" stroke="#244E45" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M31 18C31 12.6 27.7 7.98 23 6.02" stroke="#D6AE76" stroke-width="2.5" stroke-linecap="round"></path>
+                <circle cx="18" cy="18" r="2.75" fill="#244E45"></circle>
+                <circle cx="30" cy="23.5" r="2.25" fill="#D6AE76"></circle>
+              </svg>
+              <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">LOOPBACK</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-variant tracking-wider uppercase" data-design-text-token="label-sm">STUDENT SUPPORT ENGINE</span>
+          </a>
+
+          <button id="sidebar-close-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Stage Navigation -->
+        <nav class="p-gutter-md flex flex-col gap-gutter-xs" aria-label="Workflow stages">
+          <a href="/engine/intake" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm tabular-nums text-on-surface-variant" data-design-text-token="label-sm">01</span>
+              <span data-design-text-token="label-lg">Understand</span>
+            </span>
+          </a>
+
+          <a href="/engine/permissions" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm tabular-nums text-on-surface-variant" data-design-text-token="label-sm">02</span>
+              <span data-design-text-token="label-lg">Permissions</span>
+            </span>
+          </a>
+
+          <a href="/engine/routing" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm tabular-nums text-on-surface-variant" data-design-text-token="label-sm">03</span>
+              <span data-design-text-token="label-lg">Routing</span>
+            </span>
+          </a>
+
+          <a href="/engine/follow-through" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm tabular-nums text-primary" data-design-text-token="label-sm">04</span>
+              <span data-design-text-token="label-lg">Follow-through</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </a>
+        </nav>
+
+        <!-- Subtle Stage-Progress Indicator -->
+        <div class="px-gutter-lg py-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Stage progress</span>
+            <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">Stage 4 of 4</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5" aria-hidden="true">
+            <div class="h-1.5 rounded-full bg-primary"></div>
+            <div class="h-1.5 rounded-full bg-primary"></div>
+            <div class="h-1.5 rounded-full bg-primary"></div>
+            <div class="h-1.5 rounded-full bg-primary"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Area: Coordinator Profile & Settings -->
+      <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm px-2 py-2">
+          <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Coordinator</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Human-supervised role</span>
+          </div>
+        </div>
+
+        <a href="/engine/settings" class="flex items-center gap-gutter-sm px-2 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-md">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header (Shared Engine Shell) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="sidebar-open-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-primary-container">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+          </button>
+
+          <!-- Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Engine</span>
+            <span class="font-label text-label-md text-outline" aria-hidden="true">/</span>
+            <span class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Follow-through</span>
+          </nav>
+        </div>
+
+        <!-- Case Selector, Status & Help -->
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-sm">
+            <label for="active-case-selector" class="sr-only">Active case</label>
+            <select id="active-case-selector" aria-label="Current case selector" class="rounded-full border border-outline-variant bg-surface px-3.5 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <option value>No case selected</option>
+            </select>
+          </div>
+
+          <span id="header-case-status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-outline" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Awaiting handoff</span>
+          </span>
+
+          <button id="help-guidance-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Follow-through and closure guidance" title="Follow-through guidance" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">help_outline</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-lg md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Page Header & Horizontal 4-Stage Stepper -->
+        <section class="flex flex-col gap-gutter-lg border-b border-outline-variant pb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-3xl">
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              A referral is not a resolution.
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Track ownership, manage delays and verify that every approved support action reaches its intended outcome.
+            </p>
+          </div>
+
+          <!-- Horizontal 4-Stage Stepper (Stage 4 Highlighted) -->
+          <ol aria-label="Case workflow stages" class="grid grid-cols-2 md:grid-cols-4 gap-gutter-sm">
+            <li class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface">
+              <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Understand</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface">
+              <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Permissions</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface">
+              <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Routing</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-primary-container border border-primary/20 text-on-primary-container">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">4</span>
+              <span class="font-label text-label-md truncate" data-design-text-token="label-md">Follow-through</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Help Guidance Callout -->
+        <aside id="help-guidance-panel" hidden class="rounded-lg bg-secondary-container border border-outline-variant p-gutter-lg flex items-start justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-body-lg text-primary shrink-0 mt-0.5" aria-hidden="true">verified</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Closed-loop verification rules</p>
+              <p class="font-body text-body-sm text-on-secondary-container text-pretty" data-design-text-token="body-sm">
+                Sent referrals are never treated as accepted, and accepted handoffs are never treated as resolved. Student-facing notifications exclude internal agent logs, private departmental notes, and restricted documents. Coordinator approval is mandatory for case closure.
+              </p>
+            </div>
+          </div>
+          <button id="help-guidance-close" type="button" aria-label="Dismiss guidance" class="text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </button>
+        </aside>
+
+        <!-- Case Progress Overview (6 Backend-Calculated Status Indicators) -->
+        <section aria-label="Case progress overview" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Referrals prepared</span>
+            <span class="font-headline text-headline-sm text-on-surface-variant tabular-nums" data-design-text-token="headline-sm">—</span>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Referrals sent</span>
+            <span class="font-headline text-headline-sm text-on-surface-variant tabular-nums" data-design-text-token="headline-sm">—</span>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Accepted handoffs</span>
+            <span class="font-headline text-headline-sm text-on-surface-variant tabular-nums" data-design-text-token="headline-sm">—</span>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Awaiting ack</span>
+            <span class="font-headline text-headline-sm text-on-surface-variant tabular-nums" data-design-text-token="headline-sm">—</span>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Overdue actions</span>
+            <span class="font-headline text-headline-sm text-on-surface-variant tabular-nums" data-design-text-token="headline-sm">—</span>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Completed tasks</span>
+            <span class="font-headline text-headline-sm text-on-surface-variant tabular-nums" data-design-text-token="headline-sm">—</span>
+          </div>
+        </section>
+
+        <!-- Primary Operations Grid: Departmental Handoff Centre + Interactive Case Timeline -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Departmental Handoff Centre -->
+          <section aria-labelledby="handoff-centre-heading" class="xl:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h2 id="handoff-centre-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                  Departmental handoff centre
+                </h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                  0 active handoffs
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Expandable referral cards tracking human owner, permission validation, delivery, acceptance, deadlines, and next action.
+              </p>
+
+              <!-- Status Lifecycle Legend -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-gutter-xs">
+                <span class="px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Draft</span>
+                <span class="px-2 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Approved</span>
+                <span class="px-2 py-0.5 rounded-full bg-secondary-container font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">Sent</span>
+                <span class="px-2 py-0.5 rounded-full bg-tertiary-container font-label text-label-sm text-on-tertiary-container" data-design-text-token="label-sm">Awaiting Acceptance</span>
+                <span class="px-2 py-0.5 rounded-full bg-primary-container font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Accepted</span>
+                <span class="px-2 py-0.5 rounded-full bg-primary-container font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">In Progress</span>
+                <span class="px-2 py-0.5 rounded-full bg-primary font-label text-label-sm text-on-primary" data-design-text-token="label-sm">Completed</span>
+                <span class="px-2 py-0.5 rounded-full bg-error-container font-label text-label-sm text-on-error-container" data-design-text-token="label-sm">Declined / Overdue / Escalated</span>
+              </div>
+            </header>
+
+            <!-- Empty State for Handoff Cards -->
+            <div class="rounded-lg border border-dashed border-outline-variant bg-surface p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">assignment_ind</span>
+              </div>
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">No departmental referrals dispatched</p>
+              <p class="font-body text-body-sm text-on-surface-variant max-w-md text-pretty" data-design-text-token="body-sm">
+                Once a support plan is approved in Stage 3, each departmental referral will appear here with its assigned owner, delivery confirmation, acceptance status, and acknowledgment deadline.
+              </p>
+            </div>
+          </section>
+
+          <!-- Interactive Case Timeline -->
+          <section aria-labelledby="case-timeline-heading" class="xl:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <h2 id="case-timeline-heading" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">
+                  Interactive case timeline
+                </h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Timestamp, actor or agent, action, and execution result.
+                </p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                12 checkpoints
+              </span>
+            </header>
+
+            <!-- Vertical Lifecycle Checkpoints (Awaiting Backend Events) -->
+            <ol class="relative border-l border-outline-variant ml-3 pl-5 flex flex-col gap-gutter-sm">
+              <li class="relative">
+                <span class="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-outline-variant border-2 border-surface-container-lowest"></span>
+                <p class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Case created &amp; support plan approved</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Awaiting case record</p>
+              </li>
+              <li class="relative">
+                <span class="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-outline-variant border-2 border-surface-container-lowest"></span>
+                <p class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Referral prepared &amp; sent</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Handoff Agent · Pending</p>
+              </li>
+              <li class="relative">
+                <span class="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-outline-variant border-2 border-surface-container-lowest"></span>
+                <p class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Department acknowledgment &amp; task progress</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Departmental recipient · Pending</p>
+              </li>
+              <li class="relative">
+                <span class="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-outline-variant border-2 border-surface-container-lowest"></span>
+                <p class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Reminders, reassignment &amp; alternative routing</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Continuity Agent · Conditional</p>
+              </li>
+              <li class="relative">
+                <span class="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-outline-variant border-2 border-surface-container-lowest"></span>
+                <p class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Resolution reported &amp; student notified</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Authorized email channel · Pending</p>
+              </li>
+              <li class="relative">
+                <span class="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-outline-variant border-2 border-surface-container-lowest"></span>
+                <p class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Coordinator closure approval</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mandatory human sign-off</p>
+              </li>
+            </ol>
+          </section>
+        </div>
+
+        <!-- Continuity Agent Action Centre -->
+        <section aria-labelledby="continuity-centre-heading" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 id="continuity-centre-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                  Continuity Agent action centre
+                </h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                  Backend-confirmed execution only
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Monitors acknowledgment deadlines, prepares authorized reminders, and proposes alternative routing when referrals stall or are declined.
+              </p>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <div class="rounded-lg border border-outline-variant bg-surface p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Pending acknowledgments</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">None detected</span>
+            </div>
+            <div class="rounded-lg border border-outline-variant bg-surface p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Upcoming follow-ups</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">None scheduled</span>
+            </div>
+            <div class="rounded-lg border border-outline-variant bg-surface p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Overdue departmental actions</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">None detected</span>
+            </div>
+            <div class="rounded-lg border border-outline-variant bg-surface p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Declined referrals</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">None recorded</span>
+            </div>
+            <div class="rounded-lg border border-outline-variant bg-surface p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Alternative routing proposals</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Review &amp; Approve actions appear here when proposed</span>
+            </div>
+            <div class="rounded-lg border border-outline-variant bg-surface p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Coordinator approvals required</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">No sensitive escalations pending</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Integrated Email Communication Centre -->
+        <section aria-labelledby="email-centre-heading" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h2 id="email-centre-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Email communication centre
+              </h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Integrated operational dispatch for departmental referrals, student progress updates, and the Final Resolution Report.
+              </p>
+            </div>
+
+            <!-- 3 Communication Category Tabs -->
+            <div role="tablist" aria-label="Email communication categories" class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" role="tab" aria-selected="true" data-email-tab="referral" class="email-tab-btn px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">A. Departmental Referrals</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-email-tab="progress" class="email-tab-btn px-3.5 py-1.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant font-label text-label-sm hover:bg-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">B. Student Progress</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-email-tab="report" class="email-tab-btn px-3.5 py-1.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant font-label text-label-sm hover:bg-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">C. Resolution Report</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Tab A: Departmental Referral Emails -->
+          <div id="email-panel-referral" role="tabpanel" class="flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="rounded-md bg-surface border border-outline-variant p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Recipient department &amp; verified address</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">No referral selected</span>
+              </div>
+              <div class="rounded-md bg-surface border border-outline-variant p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Provider delivery status</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Not dispatched</span>
+              </div>
+            </div>
+            <div class="rounded-md bg-surface border border-outline-variant p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Permission-filtered brief &amp; approved attachments</span>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Referral subject, permission-filtered case brief, and authorized attachments will populate from the approved Stage 2/3 plan.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" class="email-action-btn px-4 py-2 rounded-full bg-surface border border-outline-variant font-label text-label-md text-primary hover:bg-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Preview email</span>
+              </button>
+              <button type="button" disabled class="px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md opacity-50 pointer-events-none">
+                <span data-design-text-token="label-md">Send Referral</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab B: Student Progress Notifications -->
+          <div id="email-panel-progress" role="tabpanel" hidden class="flex flex-col gap-gutter-md">
+            <div class="rounded-md bg-secondary-container border border-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg text-primary shrink-0 mt-0.5" aria-hidden="true">shield_lock</span>
+              <p class="font-body text-body-sm text-on-secondary-container" data-design-text-token="body-sm">
+                Student-facing milestone updates exclude internal agent logs, private departmental notes, and restricted documents.
+              </p>
+            </div>
+            <div class="rounded-md bg-surface border border-outline-variant p-gutter-md flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Verified student recipient &amp; milestone preview</span>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Awaiting completed support milestone and coordinator review before dispatch.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tab C: Final Resolution Report -->
+          <div id="email-panel-report" role="tabpanel" hidden class="flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="rounded-md bg-surface border border-outline-variant p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Original concern &amp; verified issue summary</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Populated from Stage 1</span>
+              </div>
+              <div class="rounded-md bg-surface border border-outline-variant p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Departments involved &amp; actions completed</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Populated from verified handoffs</span>
+              </div>
+              <div class="rounded-md bg-surface border border-outline-variant p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Resolution outcome &amp; next steps</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Awaiting outcome verification</span>
+              </div>
+              <div class="rounded-md bg-surface border border-outline-variant p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Authorized contact &amp; completion date</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">—</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" class="email-action-btn px-4 py-2 rounded-full bg-surface border border-outline-variant font-label text-label-md text-primary hover:bg-primary-container">
+                <span data-design-text-token="label-md">Preview Report</span>
+              </button>
+              <button type="button" class="email-action-btn px-4 py-2 rounded-full bg-surface border border-outline-variant font-label text-label-md text-primary hover:bg-primary-container">
+                <span data-design-text-token="label-md">Edit Report</span>
+              </button>
+              <button type="button" disabled class="px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md opacity-50 pointer-events-none">
+                <span data-design-text-token="label-md">Approve &amp; Send to Student</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Final Resolution Panel + Automation & Audit Details -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Final Resolution Panel (Two Distinct Outcome States) -->
+          <section aria-labelledby="final-resolution-heading" class="xl:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-1 border-b border-outline-variant pb-gutter-md">
+              <h2 id="final-resolution-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Final resolution &amp; case closure
+              </h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Unresolved cases cannot be closed autonomously. Coordinator approval is mandatory.
+              </p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="rounded-lg border border-outline-variant bg-surface p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm w-fit" data-design-text-token="label-sm">RESOLVED STATE</span>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Required departmental tasks completed, outcomes verified, and student update delivered or recorded.
+                </p>
+              </div>
+              <div class="rounded-lg border border-outline-variant bg-surface p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm w-fit" data-design-text-token="label-sm">ESCALATED / STILL OPEN</span>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Outstanding tasks remain, escalation reason and responsible owner recorded, no automatic closure.
+                </p>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <button id="action-review-outcome" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded-full bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Review Case Outcome</span>
+              </button>
+
+              <button id="action-approve-closure" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change disabled:opacity-50 disabled:pointer-events-none">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-md">Approve Case Closure</span>
+              </button>
+            </footer>
+
+            <div id="followthrough-feedback-banner" role="status" aria-live="polite" hidden class="rounded-md px-gutter-md py-3 flex items-start gap-gutter-sm border bg-error-container border-error text-on-error-container">
+              <span class="material-symbols-outlined text-body-lg shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <p id="followthrough-feedback-text" class="font-body text-body-sm" data-design-text-token="body-sm"></p>
+            </div>
+          </section>
+
+          <!-- Automation and Audit Details -->
+          <section aria-labelledby="audit-details-heading" class="xl:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-1 border-b border-outline-variant pb-gutter-md">
+              <h2 id="audit-details-heading" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">
+                Automation &amp; audit details
+              </h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Actor attribution and execution state across the support lifecycle.
+              </p>
+            </header>
+
+            <dl class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between py-2 border-b border-outline-variant">
+                <dt class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Coordinator</dt>
+                <dd class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Human approval required</dd>
+              </div>
+              <div class="flex items-center justify-between py-2 border-b border-outline-variant">
+                <dt class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Handoff Agent</dt>
+                <dd class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Idle</dd>
+              </div>
+              <div class="flex items-center justify-between py-2 border-b border-outline-variant">
+                <dt class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Continuity Agent</dt>
+                <dd class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Idle</dd>
+              </div>
+              <div class="flex items-center justify-between py-2">
+                <dt class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Departmental recipient</dt>
+                <dd class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Awaiting referral</dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('engine-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('sidebar-open-btn');
+      var closeBtn = document.getElementById('sidebar-close-btn');
+
+      if (openBtn && sidebar && backdrop) {
+        openBtn.addEventListener('click', function () {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.removeAttribute('hidden');
+        });
+      }
+      function closeSidebar() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.add('-translate-x-full');
+        backdrop.setAttribute('hidden', '');
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      var helpBtn = document.getElementById('help-guidance-btn');
+      var helpPanel = document.getElementById('help-guidance-panel');
+      var helpClose = document.getElementById('help-guidance-close');
+      if (helpBtn && helpPanel) {
+        helpBtn.addEventListener('click', function () {
+          if (helpPanel.hasAttribute('hidden')) {
+            helpPanel.removeAttribute('hidden');
+          } else {
+            helpPanel.setAttribute('hidden', '');
+          }
+        });
+      }
+      if (helpClose && helpPanel) {
+        helpClose.addEventListener('click', function () {
+          helpPanel.setAttribute('hidden', '');
+        });
+      }
+
+      // Email Communication Centre tabs
+      var tabBtns = document.querySelectorAll('.email-tab-btn');
+      var panels = {
+        referral: document.getElementById('email-panel-referral'),
+        progress: document.getElementById('email-panel-progress'),
+        report: document.getElementById('email-panel-report')
+      };
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-email-tab');
+          tabBtns.forEach(function (b) {
+            var isTarget = b.getAttribute('data-email-tab') === target;
+            b.setAttribute('aria-selected', String(isTarget));
+            if (isTarget) {
+              b.className = 'email-tab-btn px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm transition-colors duration-state-change';
+            } else {
+              b.className = 'email-tab-btn px-3.5 py-1.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant font-label text-label-sm hover:bg-surface-container-low transition-colors duration-state-change';
+            }
+          });
+          Object.keys(panels).forEach(function (key) {
+            if (!panels[key]) return;
+            if (key === target) {
+              panels[key].removeAttribute('hidden');
+            } else {
+              panels[key].setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      var feedbackBanner = document.getElementById('followthrough-feedback-banner');
+      var feedbackText = document.getElementById('followthrough-feedback-text');
+      function showFeedback(msg) {
+        if (!feedbackBanner || !feedbackText) return;
+        feedbackText.textContent = msg;
+        feedbackBanner.removeAttribute('hidden');
+      }
+
+      var reviewOutcomeBtn = document.getElementById('action-review-outcome');
+      if (reviewOutcomeBtn) {
+        reviewOutcomeBtn.addEventListener('click', function () {
+          showFeedback('No active case is selected. Load an approved routing plan from Stage 3 before reviewing case outcomes.');
+        });
+      }
+
+      document.querySelectorAll('.email-action-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showFeedback('Connect an active case and email provider configuration to preview or edit live dispatches.');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

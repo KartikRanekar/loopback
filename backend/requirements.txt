@@ -4,6 +4,7 @@ pydantic-settings
 sqlalchemy[asyncio]
 asyncpg
 alembic
+groq
 chromadb
 httpx
 python-multipart

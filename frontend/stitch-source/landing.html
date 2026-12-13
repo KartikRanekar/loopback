@@ -1,0 +1,702 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOOPBACK — Support that follows through</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#F7F8F5',
+        'forest-green': '#244E45',
+        'pale-mint': '#DCEBE4',
+        'warm-sand': '#D6AE76',
+        'dark-ink': '#28332F',
+        'primary': '#244E45',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#08372F',
+        'primary-container': '#DCEBE4',
+        'on-primary-container': '#08372F',
+        'secondary': '#3C665C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF3EF',
+        'on-secondary-container': '#244E45',
+        'tertiary': '#D6AE76',
+        'on-tertiary': '#291800',
+        'tertiary-container': '#FFEEDB',
+        'on-tertiary-container': '#442B00',
+        'surface': '#F7F8F5',
+        'on-surface': '#28332F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF3EF',
+        'surface-container': '#E7F4ED',
+        'on-surface-variant': '#55615C',
+        'outline': '#8A928F',
+        'outline-variant': '#DCE4E0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '128px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'path-draw': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'path-draw': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'path-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-gutter-2xl h-20 flex items-center justify-between gap-gutter-lg">
+      <!-- LOOPBACK Brand Mark & Wordmark -->
+      <a href="#top" class="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm" aria-label="LOOPBACK Home">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M18 5C10.8203 5 5 10.8203 5 18C5 25.1797 10.8203 31 18 31C23.2 31 27.68 27.94 29.75 23.5" stroke="#244E45" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M18 11C21.866 11 25 14.134 25 18C25 21.866 21.866 25 18 25C14.134 25 11 21.866 11 18" stroke="#244E45" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M31 18C31 12.6 27.7 7.98 23 6.02" stroke="#D6AE76" stroke-width="2.5" stroke-linecap="round"></path>
+          <circle cx="18" cy="18" r="2.75" fill="#244E45"></circle>
+          <circle cx="30" cy="23.5" r="2.25" fill="#D6AE76"></circle>
+        </svg>
+        <span class="font-headline text-headline-sm tracking-tight text-on-surface" data-design-text-token="headline-sm">LOOPBACK</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm">
+          <span data-design-text-token="label-lg">How It Works</span>
+        </a>
+        <a href="#our-approach" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm">
+          <span data-design-text-token="label-lg">Our Approach</span>
+        </a>
+        <a href="#privacy" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm">
+          <span data-design-text-token="label-lg">Privacy</span>
+        </a>
+      </nav>
+
+      <!-- Primary CTA & Mobile Toggle -->
+      <div class="flex items-center gap-gutter-sm">
+        <a href="/engine" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg">Visit the Engine</span>
+        </a>
+
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-nav-drawer" hidden class="md:hidden border-t border-outline-variant bg-surface px-gutter-lg py-gutter-lg">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-md">
+        <a href="#how-it-works" class="mobile-nav-link font-label text-label-lg text-on-surface py-1">
+          <span data-design-text-token="label-lg">How It Works</span>
+        </a>
+        <a href="#our-approach" class="mobile-nav-link font-label text-label-lg text-on-surface py-1">
+          <span data-design-text-token="label-lg">Our Approach</span>
+        </a>
+        <a href="#privacy" class="mobile-nav-link font-label text-label-lg text-on-surface py-1">
+          <span data-design-text-token="label-lg">Privacy</span>
+        </a>
+        <a href="/engine" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover">
+          <span data-design-text-token="label-lg">Visit the Engine</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="py-section-sm md:py-section-md border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-gutter-2xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-center">
+        <!-- Hero Copy Column -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg items-start">
+          <p class="inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">A human-supervised student support continuity platform.</span>
+          </p>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Student support shouldn&#39;t stop at a referral.</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">LOOPBACK connects student concerns with the right university departments, tracks ownership and follows through until support reaches a meaningful outcome.</p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="/engine" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Visit the Engine</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="#query-inbox" id="hero-start-query-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Start a Support Query</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Custom Vector Illustration: Connected Support Journey -->
+        <div class="lg:col-span-5">
+          <figure class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl">
+            <svg viewBox="0 0 480 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" role="img" aria-labelledby="hero-diagram-title hero-diagram-desc">
+              <title id="hero-diagram-title">Connected Student Support Continuity Journey</title>
+              <desc id="hero-diagram-desc">A connected loop illustrating how a student concern moves through a human coordinator with verified permissions to university departments and returns as a verified outcome.</desc>
+
+              <!-- Subtle Architectural Grid Backdrop -->
+              <rect x="1" y="1" width="478" height="418" rx="16" fill="#F7F8F5" stroke="#DCE4E0" stroke-width="1"></rect>
+              <line x1="240" y1="24" x2="240" y2="396" stroke="#DCE4E0" stroke-width="1" stroke-dasharray="4 6"></line>
+              <line x1="24" y1="210" x2="456" y2="210" stroke="#DCE4E0" stroke-width="1" stroke-dasharray="4 6"></line>
+
+              <!-- Continuous Return Loop Path (Outer Continuity Ring) -->
+              <path d="M96 108 C 96 56, 384 56, 384 128 C 384 210, 384 316, 286 346 C 188 376, 96 340, 96 260" stroke="#D6AE76" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"></path>
+
+              <!-- Primary Forward Path: Student -> Coordinator -> Departments -->
+              <path d="M126 116 C 176 116, 176 196, 212 196" stroke="#244E45" stroke-width="2.5" stroke-linecap="round"></path>
+              <path d="M268 196 C 312 196, 304 126, 344 126" stroke="#244E45" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M268 206 C 316 206, 308 210, 344 210" stroke="#244E45" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M268 216 C 312 216, 304 294, 344 294" stroke="#244E45" stroke-width="2" stroke-linecap="round"></path>
+
+              <!-- Return Follow-Through Path: Departments -> Verified Outcome -> Student -->
+              <path d="M344 304 C 292 346, 172 346, 118 272" stroke="#244E45" stroke-width="2.5" stroke-linecap="round"></path>
+              <polygon points="114,264 126,272 115,279" fill="#244E45"></polygon>
+
+              <!-- Node 1: Student Concern (Top Left) -->
+              <g>
+                <rect x="36" y="76" width="136" height="68" rx="12" fill="#FFFFFF" stroke="#244E45" stroke-width="1.5"></rect>
+                <circle cx="58" cy="100" r="10" fill="#DCEBE4"></circle>
+                <circle cx="58" cy="98" r="3.5" fill="#244E45"></circle>
+                <path d="M51.5 106.5C52.5 103.5 55 102.5 58 102.5C61 102.5 63.5 103.5 64.5 106.5" stroke="#244E45" stroke-width="1.5" stroke-linecap="round"></path>
+                <text x="76" y="103" fill="#28332F" font-family="Manrope, sans-serif" font-size="12.5" font-weight="600">Student</text>
+                <text x="48" y="127" fill="#55615C" font-family="Inter, sans-serif" font-size="10.5">Natural-language story</text>
+              </g>
+
+              <!-- Node 2: Human-Supervised Coordinator Hub (Center) -->
+              <g>
+                <rect x="174" y="164" width="132" height="84" rx="14" fill="#244E45"></rect>
+                <circle cx="240" cy="189" r="12" fill="#DCEBE4"></circle>
+                <path d="M235 189L238.5 192.5L245.5 185.5" stroke="#244E45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                <text x="240" y="216" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="12.5" font-weight="600">Coordinator</text>
+                <text x="240" y="233" text-anchor="middle" fill="#DCEBE4" font-family="Inter, sans-serif" font-size="10">Permission-verified</text>
+              </g>
+
+              <!-- Permission Gate Marker on Path -->
+              <g>
+                <circle cx="176" cy="156" r="11" fill="#FFEEDB" stroke="#D6AE76" stroke-width="1.5"></circle>
+                <rect x="171.5" y="154.5" width="9" height="7" rx="1.5" stroke="#442B00" stroke-width="1.3"></rect>
+                <path d="M173.5 154.5V152.5C173.5 151.1 174.6 150 176 150C177.4 150 178.5 151.1 178.5 152.5V154.5" stroke="#442B00" stroke-width="1.3" stroke-linecap="round"></path>
+              </g>
+
+              <!-- Node 3A: Department - Academic Advising -->
+              <g>
+                <rect x="336" y="96" width="116" height="54" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5"></rect>
+                <circle cx="352" cy="116" r="5" fill="#DCEBE4" stroke="#244E45" stroke-width="1.5"></circle>
+                <text x="364" y="120" fill="#28332F" font-family="Manrope, sans-serif" font-size="11.5" font-weight="600">Advising</text>
+                <text x="348" y="137" fill="#55615C" font-family="Inter, sans-serif" font-size="9.5">Scoped context</text>
+              </g>
+
+              <!-- Node 3B: Department - Financial Support -->
+              <g>
+                <rect x="336" y="182" width="116" height="54" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5"></rect>
+                <circle cx="352" cy="202" r="5" fill="#DCEBE4" stroke="#244E45" stroke-width="1.5"></circle>
+                <text x="364" y="206" fill="#28332F" font-family="Manrope, sans-serif" font-size="11.5" font-weight="600">Financial Aid</text>
+                <text x="348" y="223" fill="#55615C" font-family="Inter, sans-serif" font-size="9.5">Tracked handoff</text>
+              </g>
+
+              <!-- Node 3C: Department - Wellness & Care -->
+              <g>
+                <rect x="336" y="268" width="116" height="54" rx="10" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1.5"></rect>
+                <circle cx="352" cy="288" r="5" fill="#FFEEDB" stroke="#D6AE76" stroke-width="1.5"></circle>
+                <text x="364" y="292" fill="#28332F" font-family="Manrope, sans-serif" font-size="11.5" font-weight="600">Student Care</text>
+                <text x="348" y="309" fill="#55615C" font-family="Inter, sans-serif" font-size="9.5">Follow-up active</text>
+              </g>
+
+              <!-- Node 4: Verified Outcome Return (Bottom Left) -->
+              <g>
+                <rect x="36" y="202" width="116" height="60" rx="12" fill="#DCEBE4" stroke="#244E45" stroke-width="1.5"></rect>
+                <text x="50" y="227" fill="#08372F" font-family="Manrope, sans-serif" font-size="11.5" font-weight="600">Verified Outcome</text>
+                <text x="50" y="245" fill="#244E45" font-family="Inter, sans-serif" font-size="10">Loop closed</text>
+              </g>
+
+              <!-- Bottom Caption Pill inside Diagram -->
+              <rect x="136" y="366" width="208" height="28" rx="14" fill="#FFFFFF" stroke="#DCE4E0" stroke-width="1"></rect>
+              <circle cx="152" cy="380" r="3.5" fill="#D6AE76"></circle>
+              <text x="163" y="384" fill="#55615C" font-family="Inter, sans-serif" font-size="10.5" font-weight="500">Continuous ownership until resolved</text>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Value Section: Three Principles -->
+    <section id="how-it-works" class="py-section-sm md:py-section-md border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-gutter-2xl flex flex-col gap-gutter-2xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-md">
+          <p class="font-label text-label-md text-primary uppercase tracking-wider" data-design-text-token="label-md">How LOOPBACK works</p>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Coordinated support from first concern to verified resolution.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Principle 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">edit_note</span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Understand the Story</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Convert natural-language concerns into structured support cases.
+            </p>
+          </article>
+
+          <!-- Principle 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">hub</span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Connect the Right People</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Route requests to the appropriate university departments with permission-aware information sharing.
+            </p>
+          </article>
+
+          <!-- Principle 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">verified</span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Follow Through</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Track ownership, follow up on unresolved handoffs and confirm outcomes.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Query Inbox Section (Prominent Focal Point) -->
+    <section id="query-inbox" class="py-section-md md:py-section-lg bg-surface-container-low border-b border-outline-variant">
+      <div class="max-w-[920px] mx-auto px-gutter-lg md:px-gutter-2xl">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-xl md:p-gutter-2xl flex flex-col gap-gutter-xl">
+          <header class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">inbox</span>
+                <span data-design-text-token="label-sm">Query Inbox</span>
+              </span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                Case status: Ready for intake
+              </span>
+            </div>
+
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance pt-gutter-xs" data-design-text-token="headline-lg">
+              Start with the student&#39;s story.
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Describe the concern in natural language. LOOPBACK will help structure it into a coordinated support case.
+            </p>
+          </header>
+
+          <form id="query-inbox-form" novalidate class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <label for="student-concern-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+                  Student concern &amp; context
+                </label>
+                <span id="query-char-count" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                  0 / 2,000 characters
+                </span>
+              </div>
+
+              <textarea id="student-concern-input" name="concern" rows="6" maxlength="2000" required aria-describedby="query-privacy-guidance query-validation-error" placeholder="Describe the student&#39;s concern, the support they need and any relevant context..." class="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change ease-state-change resize-y min-h-[168px]"></textarea>
+
+              <!-- Validation Error Message -->
+              <div id="query-validation-error" role="alert" hidden class="flex items-start gap-gutter-sm rounded-md bg-error-container border border-error px-gutter-md py-3 text-on-error-container">
+                <span class="material-symbols-outlined text-body-lg text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+                <p id="query-validation-text" class="font-body text-body-sm text-on-error-container" data-design-text-token="body-sm">
+                  Please describe the student&#39;s concern before submitting.
+                </p>
+              </div>
+            </div>
+
+            <!-- Privacy Guidance Callout -->
+            <div id="query-privacy-guidance" class="flex items-start gap-gutter-sm rounded-md bg-secondary-container border border-outline-variant px-gutter-md py-3.5">
+              <span class="material-symbols-outlined text-body-lg text-primary shrink-0 mt-0.5" aria-hidden="true">shield_lock</span>
+              <p class="font-body text-body-sm text-on-secondary-container text-pretty" data-design-text-token="body-sm">
+                Share only the information necessary to initiate the case. Departmental sharing remains restricted until the student&#39;s permissions are verified.
+              </p>
+            </div>
+
+            <!-- Live Submission Status Regions (Loading / Success / Error) -->
+            <div id="query-state-loading" role="status" aria-live="polite" hidden class="flex items-center gap-gutter-sm rounded-md bg-primary-container px-gutter-md py-3.5 text-on-primary-container">
+              <span class="material-symbols-outlined text-body-lg animate-spin" aria-hidden="true">progress_activity</span>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">
+                Creating support case and preparing the case-understanding workspace...
+              </p>
+            </div>
+
+            <div id="query-state-success" role="status" aria-live="polite" hidden class="flex items-start gap-gutter-sm rounded-md bg-primary-container border border-primary px-gutter-md py-3.5 text-on-primary-container">
+              <span class="material-symbols-outlined text-body-lg text-primary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+              <p id="query-success-text" class="font-body text-body-sm" data-design-text-token="body-sm">
+                Support case created. Redirecting to the case-understanding workspace...
+              </p>
+            </div>
+
+            <div id="query-state-error" role="alert" hidden class="flex items-start gap-gutter-sm rounded-md bg-error-container border border-error px-gutter-md py-3.5 text-on-error-container">
+              <span class="material-symbols-outlined text-body-lg text-error shrink-0 mt-0.5" aria-hidden="true">warning</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <p id="query-error-text" class="font-body text-body-sm text-on-error-container" data-design-text-token="body-sm">
+                  Unable to reach the case-creation service. Your draft has been preserved—please try again or open the Engine intake directly.
+                </p>
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <button id="submit-query-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none">
+                  <span id="submit-query-label" data-design-text-token="label-lg">Submit Query</span>
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+                </button>
+
+                <a href="/engine" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                  <span data-design-text-token="label-lg">Visit the Engine</span>
+                </a>
+              </div>
+            </footer>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <!-- Trust and Human Oversight Section -->
+    <section id="our-approach" class="py-section-sm md:py-section-md border-b border-outline-variant">
+      <div id="privacy" class="max-w-[1200px] mx-auto px-gutter-lg md:px-gutter-2xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <p class="font-label text-label-md text-primary uppercase tracking-wider" data-design-text-token="label-md">Trust &amp; Human Oversight</p>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Technology coordinates. People remain responsible.
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Every referral, data-sharing boundary, and follow-up action is designed around human judgment and explicit student consent.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex items-start gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">verified_user</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Permission-aware information sharing.</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Departments receive only the context authorized for their role once student permissions are verified.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex items-start gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">supervisor_account</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Human-reviewed referrals and decisions.</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Coordinators review structured case summaries and approve departmental routing before handoffs occur.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex items-start gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">fact_check</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Documented follow-through and accountable ownership.</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Every handoff carries clear ownership and a traceable record until the support journey reaches a confirmed outcome.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface py-section-sm">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-gutter-2xl flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Brand & Tagline -->
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <a href="#top" class="inline-flex items-center gap-3 w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18 5C10.8203 5 5 10.8203 5 18C5 25.1797 10.8203 31 18 31C23.2 31 27.68 27.94 29.75 23.5" stroke="#244E45" stroke-width="2.5" stroke-linecap="round"></path>
+              <path d="M18 11C21.866 11 25 14.134 25 18C25 21.866 21.866 25 18 25C14.134 25 11 21.866 11 18" stroke="#244E45" stroke-width="2.5" stroke-linecap="round"></path>
+              <path d="M31 18C31 12.6 27.7 7.98 23 6.02" stroke="#D6AE76" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="18" cy="18" r="2.75" fill="#244E45"></circle>
+              <circle cx="30" cy="23.5" r="2.25" fill="#D6AE76"></circle>
+            </svg>
+            <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">LOOPBACK</span>
+          </a>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Support that follows through.
+          </p>
+        </div>
+
+        <!-- Product Navigation -->
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Product</h3>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li><a href="#how-it-works" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">How It Works</a></li>
+            <li><a href="#query-inbox" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Query Inbox</a></li>
+            <li><a href="/engine" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Visit the Engine</a></li>
+          </ul>
+        </div>
+
+        <!-- Privacy & Responsible AI -->
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Privacy &amp; Governance</h3>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li><a href="#privacy" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Privacy &amp; Permissions</a></li>
+            <li><a href="#our-approach" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Human-Supervised AI Principles</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          © 2026 LOOPBACK. All rights reserved.
+        </p>
+        <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          Human-supervised student support continuity
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuToggle = document.getElementById('mobile-menu-toggle');
+      var mobileDrawer = document.getElementById('mobile-nav-drawer');
+      var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', function () {
+          var isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+          menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+          if (isExpanded) {
+            mobileDrawer.setAttribute('hidden', '');
+          } else {
+            mobileDrawer.removeAttribute('hidden');
+          }
+        });
+
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            menuToggle.setAttribute('aria-expanded', 'false');
+            mobileDrawer.setAttribute('hidden', '');
+          });
+        });
+      }
+
+      var heroStartBtn = document.getElementById('hero-start-query-btn');
+      var textarea = document.getElementById('student-concern-input');
+      var charCountEl = document.getElementById('query-char-count');
+      var form = document.getElementById('query-inbox-form');
+      var submitBtn = document.getElementById('submit-query-btn');
+      var submitLabel = document.getElementById('submit-query-label');
+
+      var validationBox = document.getElementById('query-validation-error');
+      var validationText = document.getElementById('query-validation-text');
+      var loadingBox = document.getElementById('query-state-loading');
+      var successBox = document.getElementById('query-state-success');
+      var errorBox = document.getElementById('query-state-error');
+      var errorText = document.getElementById('query-error-text');
+
+      if (heroStartBtn && textarea) {
+        heroStartBtn.addEventListener('click', function () {
+          setTimeout(function () {
+            textarea.focus({ preventScroll: true });
+          }, 350);
+        });
+      }
+
+      function updateCharCount() {
+        if (!textarea || !charCountEl) return;
+        var len = textarea.value.length;
+        charCountEl.textContent = len.toLocaleString() + ' / 2,000 characters';
+      }
+
+      function clearFeedbackStates() {
+        if (validationBox) validationBox.setAttribute('hidden', '');
+        if (loadingBox) loadingBox.setAttribute('hidden', '');
+        if (successBox) successBox.setAttribute('hidden', '');
+        if (errorBox) errorBox.setAttribute('hidden', '');
+        if (textarea) {
+          textarea.removeAttribute('aria-invalid');
+          textarea.classList.remove('border-error', 'bg-error-container');
+          textarea.classList.add('border-outline-variant');
+        }
+      }
+
+      if (textarea) {
+        textarea.addEventListener('input', function () {
+          updateCharCount();
+          if (validationBox && !validationBox.hasAttribute('hidden')) {
+            clearFeedbackStates();
+          }
+        });
+        updateCharCount();
+      }
+
+      if (form && textarea && submitBtn) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          clearFeedbackStates();
+
+          var value = textarea.value.trim();
+          if (!value) {
+            if (validationText) {
+              validationText.textContent = "Please describe the student's concern before submitting.";
+            }
+            if (validationBox) validationBox.removeAttribute('hidden');
+            textarea.setAttribute('aria-invalid', 'true');
+            textarea.classList.remove('border-outline-variant');
+            textarea.classList.add('border-error', 'bg-error-container');
+            textarea.focus();
+            return;
+          }
+
+          if (value.length < 15) {
+            if (validationText) {
+              validationText.textContent = 'Please provide a little more context (at least 15 characters) so LOOPBACK can structure the support case.';
+            }
+            if (validationBox) validationBox.removeAttribute('hidden');
+            textarea.setAttribute('aria-invalid', 'true');
+            textarea.classList.remove('border-outline-variant');
+            textarea.classList.add('border-error', 'bg-error-container');
+            textarea.focus();
+            return;
+          }
+
+          submitBtn.disabled = true;
+          if (submitLabel) submitLabel.textContent = 'Submitting...';
+          if (loadingBox) loadingBox.removeAttribute('hidden');
+
+          fetch('/api/cases', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query: value })
+          })
+            .then(function (response) {
+              if (!response.ok) {
+                throw new Error('Case creation returned status ' + response.status);
+              }
+              return response.json();
+            })
+            .then(function (data) {
+              if (!data || !data.caseId) {
+                throw new Error('Case creation response did not include a case identifier.');
+              }
+              if (loadingBox) loadingBox.setAttribute('hidden', '');
+              if (successBox) successBox.removeAttribute('hidden');
+              window.location.assign('/engine/cases/' + encodeURIComponent(data.caseId));
+            })
+            .catch(function () {
+              if (loadingBox) loadingBox.setAttribute('hidden', '');
+              if (errorText) {
+                errorText.textContent = 'Unable to reach the case-creation service. Your draft has been preserved—please try again or open the Engine intake directly.';
+              }
+              if (errorBox) errorBox.removeAttribute('hidden');
+              submitBtn.disabled = false;
+              if (submitLabel) submitLabel.textContent = 'Submit Query';
+            });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
