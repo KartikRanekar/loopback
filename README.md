@@ -24,12 +24,23 @@ py -3.11 -m venv .venv
 python -m pip install --upgrade pip
 pip install -r backend/requirements-dev.txt
 Copy-Item .env.example .env
+cd backend
+..\.venv\Scripts\alembic.exe upgrade head
+cd ..
 uvicorn app.main:app --app-dir backend --reload --port 8000
+```
+
+In a second terminal, start the website and open `http://localhost:3000`:
+
+```powershell
+cd frontend
+npm install
+npm run dev
 ```
 
 Open `http://127.0.0.1:8000/docs` and check `http://127.0.0.1:8000/api/v1/health`.
 
-Run the health test from the repository root:
+Run the tests from the repository root:
 
 ```powershell
 $env:PYTHONPATH = "backend"
@@ -41,6 +52,12 @@ pytest backend/tests -q
 Copy `.env.example` to `.env` and fill credentials only on your machine or in the hosting provider's
 secret/environment-variable settings. Never commit `.env`, database passwords, LLM keys, Chroma
 keys or email-provider keys. Never place server credentials in frontend environment variables.
+
+To let students email themselves their support summary, set `SMTP_HOST`, `SMTP_PORT`,
+`SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM_EMAIL` and `SMTP_USE_TLS`, then restart the backend.
+
+The student journey, its security model and all related settings are described in
+[backend/docs/student-journey.md](backend/docs/student-journey.md).
 
 ## GitHub initialization
 

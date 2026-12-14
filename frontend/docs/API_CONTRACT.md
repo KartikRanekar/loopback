@@ -12,99 +12,44 @@ No LLM keys, Supabase service-role keys, ChromaDB credentials, or email provider
 - **Status**: Implemented in `backend/app/api/v1/endpoints/health.py`
 
 ### Feature 01 — Story-to-Case Intelligence (`backend/app/api/v1/endpoints/intake.py`)
+- `GET /api/v1/cases` — Lists persisted cases (`CaseSummaryListItem[]`).
 - `POST /api/v1/intake` — Extracts via Groq, validates 3 layers, persists `Case` + `CaseActivity`, returns `CaseResponse` (`id`, `original_query`, `extracted_data`, `reviewed_data`, `status`, timestamps, `activities`, `clarification_requests`).
 - `GET /api/v1/cases/{case_id}` — Retrieves `CaseResponse` by UUID.
 - `PATCH /api/v1/cases/{case_id}/review` — Saves coordinator review edits into `reviewed_data` (`status` -> `in_review`), leaving `original_query` and `extracted_data` unchanged.
 - `POST /api/v1/cases/{case_id}/clarification-requests` — Records clarification questions (`status: "recorded"`, `email_sent: false`), transitions case `status` -> `awaiting_clarification`.
 - `POST /api/v1/cases/{case_id}/approve` — Coordinator-authenticated approval (`status` -> `approved_for_feature_02`) after verifying no unresolved blocking `missing_information` items remain.
 
----
+### Features 02, 03 and 04: student journey (`backend/app/api/v1/endpoints/journey.py`)
 
-## 2. Still-Missing Backend Endpoints (Contracts Required for Features 02–04)
+Client: `src/services/api/journey.ts`. Every call returns the whole `Journey` object, so a screen
+always shows state the backend has confirmed. All paths start with `/api/v1/cases/{case_id}`.
 
-Until these endpoints are implemented in FastAPI, the frontend displays honest unavailable/empty states and preserves user drafts without fabricating data or simulating success.
+| Call | Body | Effect |
+| --- | --- | --- |
+| `GET /journey` | | Current state |
+| `POST /journey/recommendations` | | Recommend departments |
+| `POST /journey/sharing-preview` | `{departmentIds}` | Propose the minimum details for each |
+| `POST /journey/sharing-decisions` | `{departmentId, decision, proposalHash}` | `approved` or `rejected` |
+| `POST /journey/sharing-approval` | `{planId}` | Approve the reviewed plan |
+| `POST /journey/restart` | | Withdraw approval and choose again |
+| `POST /journey/roadmap` | | Build the roadmap from approved details |
+| `POST /journey/roadmap-approval` | `{roadmapId, planHash}` | Approve it and set planned dates |
+| `POST /journey/outcome` | | Write the outcome for the current progress |
+| `POST /journey/outcome/email` | | Email it; succeeds only when the mail server confirms |
 
-### `GET /api/v1/cases`
-Lists existing support cases for the shared engine header case selector.
-- **Response (`200 OK`)**:
-  ```json
-  [
-    {
-      "caseId": "string",
-      "title": "string (optional)",
-      "statusLabel": "string",
-      "currentStage": "intake | permissions | routing | follow-through",
-      "updatedAt": "ISO-8601 string (optional)"
-    }
-  ]
-  ```
+These are student-only, except that staff may read `GET /journey`. Repeating a call is safe: it
+returns the existing result instead of creating a second one.
 
----
+Staff (coordinator or administrator): `GET` and `PUT /student-contact` with `{email?, studentId?}`.
 
-### 2.2 Stage 2: Permissions (`/engine/permissions`)
+Department officers: `GET /journey/department-view` and
+`POST /journey/actions/{action_id}/updates` with `{status, note}`.
 
-#### `GET /api/v1/cases/{caseId}/permissions`
-Returns `PermissionsWorkspaceData`: student consent record (`consentRecord` nullable), agent activity steps, department sharing matrix (field-level `required | permitted | restricted` + `authorized` boolean + permission-filtered `approvedInformationSummary` and `redactedInformationSummary`), required/uploaded documents, and `canApprovePlan` / `canProceedToRouting` gates.
-- **Invariant**: Restricted fields must be redacted server-side before returning previews. Coordinators cannot grant consent directly.
+Errors are `{"error": {"code", "message", "details"}}`, and `message` is written to be shown to
+students. Security model and settings: `backend/docs/student-journey.md`.
 
-#### `POST /api/v1/cases/{caseId}/permissions/evaluate`
-Evaluates departmental scopes against verified consent records (`PermissionsWorkspaceData` response).
+### Earlier endpoints
 
-#### `POST /api/v1/cases/{caseId}/permissions/request-consent`
-Dispatches a consent request to the student `{ "departmentIds": ["string"] (optional) }` (`PermissionsWorkspaceData` response).
-
-#### `POST /api/v1/cases/{caseId}/permissions/clarifications`
-Requests consent scope clarification `{ "message": "string" }` (`PermissionsWorkspaceData` response).
-
-#### `POST /api/v1/cases/{caseId}/permissions/document-requests`
-Requests a supporting document `{ "documentTitle": "string" }` (`PermissionsWorkspaceData` response).
-
-#### `PATCH /api/v1/cases/{caseId}/permissions/notes`
-Saves scoped coordinator referral framing note `{ "departmentId": "string", "coordinatorReferralNote": "string" }` (`PermissionsWorkspaceData` response; backend verifies consent is granted for that department).
-
-#### `POST /api/v1/cases/{caseId}/permissions/documents`
-Multipart form upload (`file` field) returning `CaseDocumentItem`.
-
-#### `POST /api/v1/cases/{caseId}/permissions/approve`
-Approves the permission plan when all mandatory consents and document verifications are satisfied (`PermissionsWorkspaceData` response).
-
----
-
-### 2.3 Stage 3: Routing (`/engine/routing`)
-
-#### `GET /api/v1/cases/{caseId}/routing`
-Returns `RoutingWorkspaceData`: summary metrics, `nodes` (`DepartmentRoutingNode[]` with sections A–I, retrieved `policyEvidence`, availability, dependencies, and sharing readiness without fabricated match percentages), `consultedSources` (ChromaDB policy excerpts + metadata), `planTasks`, and `canApprovePlan` / `canProceedToFollowThrough` gates.
-
-#### `POST /api/v1/cases/{caseId}/routing/generate`
-Runs Routing Agent against verified case requirements, permission scopes, and ChromaDB institutional directory (`RoutingWorkspaceData` response).
-
-#### `PATCH /api/v1/cases/{caseId}/routing/plan`
-Saves coordinator edits to `{ "planTasks": SupportPlanTask[] }` (`RoutingWorkspaceData` response).
-
-#### `POST /api/v1/cases/{caseId}/routing/approve`
-Records coordinator approval of the support plan (`RoutingWorkspaceData` response).
-
----
-
-### 2.4 Stage 4: Follow-through (`/engine/follow-through`)
-
-#### `GET /api/v1/cases/{caseId}/follow-through`
-Returns `FollowThroughWorkspaceData`: 6 progress metrics, `handoffs` (`DepartmentalHandoff[]` distinguishing `draft`, `approved`, `sent`, `awaiting_acceptance`, `accepted`, `in_progress`, `completed`, `declined`, `overdue`, `escalated`), backend-confirmed `timeline` events, `continuitySummary`, `emails` (`EmailDispatchRecord[]` with provider-confirmed delivery status only), `resolutionReport` draft, `auditActors`, `caseOutcomeState`, and `canApproveClosure`.
-
-#### `POST /api/v1/cases/{caseId}/follow-through/handoffs/{handoffId}/send`
-Dispatches an approved departmental referral (`FollowThroughWorkspaceData` response).
-
-#### `POST /api/v1/cases/{caseId}/follow-through/handoffs/{handoffId}/follow-up`
-Dispatches a follow-up reminder on a pending/overdue handoff (`FollowThroughWorkspaceData` response).
-
-#### `POST /api/v1/cases/{caseId}/follow-through/handoffs/{handoffId}/alternative-routing`
-Approves an alternative routing proposal `{ "proposalId": "string" }` (`FollowThroughWorkspaceData` response).
-
-#### `POST /api/v1/cases/{caseId}/follow-through/emails/{emailId}/send`
-Sends a departmental referral, student milestone update, or final resolution report via configured backend email provider (`EmailDispatchRecord` response).
-
-#### `PATCH /api/v1/cases/{caseId}/follow-through/resolution-report`
-Updates resolution report draft fields (`FollowThroughWorkspaceData` response).
-
-#### `POST /api/v1/cases/{caseId}/follow-through/close`
-Records mandatory human coordinator closure approval `{ "outcomeNotes": "string" }` (`FollowThroughWorkspaceData` response; backend rejects closure if unresolved handoffs remain).
+The older consent, routing and follow-through endpoints still exist for historical records and for
+department, policy and document administration. The website no longer calls them, and they refuse
+changes to a case that has an approved journey plan.

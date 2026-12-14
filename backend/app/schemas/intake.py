@@ -1,10 +1,23 @@
 from __future__ import annotations
 
+import re
 import uuid
 from datetime import datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+_EMAIL_RE = re.compile(r"[^@\s,;<>\"]+@[^@\s,;<>\"]+\.[A-Za-z]{2,}")
+
+
+def normalize_email(value: str | None) -> str | None:
+    """Trim and sanity-check one address. Blank means "not provided"."""
+    trimmed = (value or "").strip()
+    if not trimmed:
+        return None
+    if not _EMAIL_RE.fullmatch(trimmed):
+        raise ValueError("Enter one valid email address.")
+    return trimmed
 
 
 class StrictBaseModel(BaseModel):
@@ -18,6 +31,12 @@ class IntakeRequest(StrictBaseModel):
 
     query: str
     idempotency_key: str | None = Field(default=None, min_length=1, max_length=128)
+    student_email: str | None = Field(default=None, max_length=320)
+
+    @field_validator("student_email")
+    @classmethod
+    def check_student_email(cls, value: str | None) -> str | None:
+        return normalize_email(value)
 
     @field_validator("query")
     @classmethod
@@ -170,6 +189,16 @@ class CaseResponse(StrictBaseModel):
     clarification_requests: list[ClarificationRequestResponse] = Field(
         default_factory=list
     )
+
+
+class CaseSummaryListItem(StrictBaseModel):
+    """Lightweight summary item returned by GET /api/v1/cases for the workspace selector."""
+
+    caseId: uuid.UUID
+    title: str | None = None
+    statusLabel: str
+    currentStage: Literal["intake", "permissions", "routing", "follow-through"]
+    updatedAt: datetime | None = None
 
 
 EXTRACTION_JSON_SCHEMA: dict[str, Any] = {

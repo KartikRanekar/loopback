@@ -26,6 +26,10 @@ app.add_middleware(
         "X-Request-ID",
         "Idempotency-Key",
         "X-Dev-Coordinator-Id",
+        "X-Dev-Role",
+        "X-Dev-Actor-Id",
+        "X-Dev-Department-Code",
+        "X-Department-Code",
     ],
 )
 

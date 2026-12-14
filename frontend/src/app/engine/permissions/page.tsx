@@ -1,6 +1,6 @@
 import React from "react";
-import { PermissionsWorkspace } from "@/components/permissions/PermissionsWorkspace";
+import { ChooseSupport } from "@/components/journey/ChooseSupport";
 
 export default function PermissionsPage() {
-  return <PermissionsWorkspace />;
+  return <ChooseSupport />;
 }

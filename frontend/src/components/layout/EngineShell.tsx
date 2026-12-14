@@ -27,23 +27,23 @@ const STAGE_NAV: StageNavItem[] = [
   {
     key: "permissions",
     num: "02",
-    label: "Permissions",
-    defaultStatus: "Consent pending",
-    helpLabel: "Permission boundary guidance",
+    label: "Choose support",
+    defaultStatus: "Choose your support",
+    helpLabel: "How choosing support works",
   },
   {
     key: "routing",
     num: "03",
-    label: "Routing",
-    defaultStatus: "Awaiting plan",
-    helpLabel: "Routing guidance",
+    label: "Support roadmap",
+    defaultStatus: "Awaiting roadmap",
+    helpLabel: "How the roadmap works",
   },
   {
     key: "follow-through",
     num: "04",
-    label: "Follow-through",
-    defaultStatus: "Awaiting handoff",
-    helpLabel: "Follow-through and closure guidance",
+    label: "Timeline & outcome",
+    defaultStatus: "Awaiting timeline",
+    helpLabel: "How the timeline works",
   },
 ];
 
@@ -83,6 +83,7 @@ export function EngineShell({ children }: { children: React.ReactNode }) {
     return 0;
   }, [pathname]);
 
+  const isStudentStep = currentStageIndex > 0;
   const activeStageMeta =
     currentStageIndex >= 0 ? STAGE_NAV[currentStageIndex] : null;
 
@@ -231,10 +232,10 @@ export function EngineShell({ children }: { children: React.ReactNode }) {
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="font-label text-label-md text-on-surface">
-                  Coordinator
+                  {isStudentStep ? "Student" : "Coordinator"}
                 </span>
                 <span className="font-body text-body-sm text-on-surface-variant">
-                  Human-supervised role
+                  {isStudentStep ? "Your support journey" : "Human-supervised role"}
                 </span>
               </div>
             </div>
@@ -274,11 +275,11 @@ export function EngineShell({ children }: { children: React.ReactNode }) {
               <nav aria-label="Breadcrumb" className="flex items-center gap-gutter-xs min-w-0">
                 <Link
                   href={buildEngineRoute("intake", caseId)}
-                  className="font-label text-label-md text-on-surface-variant hover:text-on-surface"
+                  className="hidden sm:inline font-label text-label-md text-on-surface-variant hover:text-on-surface"
                 >
                   Engine
                 </Link>
-                <span className="font-label text-label-md text-outline" aria-hidden="true">
+                <span className="hidden sm:inline font-label text-label-md text-outline" aria-hidden="true">
                   /
                 </span>
                 <span className="font-label text-label-md text-on-surface truncate">
@@ -287,7 +288,7 @@ export function EngineShell({ children }: { children: React.ReactNode }) {
               </nav>
             </div>
 
-            <div className="flex items-center gap-gutter-sm md:gap-gutter-md">
+            <div className="flex items-center gap-gutter-sm md:gap-gutter-md shrink-0">
               <div className="hidden sm:flex items-center gap-gutter-sm">
                 <label htmlFor="active-case-selector" className="sr-only">
                   Active case

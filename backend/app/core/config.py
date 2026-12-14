@@ -13,6 +13,7 @@ class Settings(BaseSettings):
         env_file=(".env", str(_REPO_ROOT_ENV)),
         env_file_encoding="utf-8",
         case_sensitive=False,
+        env_ignore_empty=True,
         extra="ignore",
     )
 
@@ -34,11 +35,21 @@ class Settings(BaseSettings):
 
     intake_max_query_length: int = 5000
     intake_prompt_version: str = "intake-v1.0.0"
+    consent_policy_version: str = "consent-policy-v1.0.0"
 
-    # Coordinator authentication boundary:
-    # - In production, set COORDINATOR_BEARER_TOKEN (or plug in JWT/SSO verifier).
+    # Authentication & RBAC boundary:
+    # - In production, set role-specific Bearer tokens (or plug in SSO/JWT verification).
     # - Development bypass requires BOTH APP_ENV=development AND ALLOW_DEV_COORDINATOR_AUTH=true.
     coordinator_bearer_token: str | None = None
+    student_bearer_token: str | None = None
+    department_officer_bearer_token: str | None = None
+    administrator_bearer_token: str | None = None
+    # JSON object of per-student tokens, e.g. {"student-42": "<long random token>"}.
+    # Each student can open only the cases linked to their own student id.
+    student_access_tokens: dict[str, str] = {}
+    # JSON object of per-department tokens, e.g. {"financial_aid": "<long random token>"}.
+    # The department comes from the token, so officers cannot claim another department.
+    department_access_tokens: dict[str, str] = {}
     allow_dev_coordinator_auth: bool = False
 
     chroma_mode: str = "local"
@@ -54,6 +65,17 @@ class Settings(BaseSettings):
     email_provider: str | None = None
     email_api_key: str | None = None
     email_from: str | None = None
+
+    smtp_host: str | None = None
+    smtp_port: int = 587
+    smtp_username: str | None = None
+    smtp_password: str | None = None
+    smtp_from_email: str | None = None
+    smtp_use_tls: bool = True
+
+    # Student journey (Features 02-04)
+    journey_prompt_version: str = "journey-v1.0.0"
+    app_timezone: str = "Asia/Kolkata"
 
     max_upload_mb: int = 15
 

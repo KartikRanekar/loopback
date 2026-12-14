@@ -12,9 +12,9 @@ interface StageStepperProps {
 
 const STAGES: Array<{ key: EngineStage; number: number; label: string }> = [
   { key: "intake", number: 1, label: "Understand" },
-  { key: "permissions", number: 2, label: "Permissions" },
-  { key: "routing", number: 3, label: "Routing" },
-  { key: "follow-through", number: 4, label: "Follow-through" },
+  { key: "permissions", number: 2, label: "Choose support" },
+  { key: "routing", number: 3, label: "Support roadmap" },
+  { key: "follow-through", number: 4, label: "Timeline & outcome" },
 ];
 
 export function StageStepper({ currentStage, caseId }: StageStepperProps) {
@@ -34,7 +34,7 @@ export function StageStepper({ currentStage, caseId }: StageStepperProps) {
             <Link
               href={buildEngineRoute(stage.key, caseId)}
               aria-current={isCurrent ? "step" : undefined}
-              className={`flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+              className={`h-full flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-md border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                 isCurrent
                   ? "bg-primary-container border-primary/20 text-on-primary-container"
                   : isCompleted
@@ -57,7 +57,7 @@ export function StageStepper({ currentStage, caseId }: StageStepperProps) {
                   {stage.number}
                 </span>
               )}
-              <span className="font-label text-label-md truncate">{stage.label}</span>
+              <span className="font-label text-label-md">{stage.label}</span>
             </Link>
           </li>
         );

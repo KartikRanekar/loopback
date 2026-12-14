@@ -4,21 +4,15 @@ import type {
   BackendCaseResponse,
   BackendClarificationRecord,
   BackendReviewedPayload,
-  CaseDocumentItem,
   CaseRecord,
   CaseSummaryListItem,
   ClarificationTask,
-  EmailDispatchRecord,
-  FollowThroughWorkspaceData,
-  PermissionsWorkspaceData,
-  ResolutionReportDraft,
-  RoutingWorkspaceData,
-  SupportPlanTask,
 } from "@/types/case";
 
 export interface CreateCasePayload {
   query: string;
   idempotency_key?: string;
+  student_email?: string;
 }
 
 export interface CreateCaseResponse {
@@ -41,7 +35,7 @@ function mapBackendStatusLabel(status: string): string {
     case "awaiting_clarification":
       return "Awaiting clarification";
     case "approved_for_feature_02":
-      return "Approved for Permissions";
+      return "Ready for support";
     default:
       return status.replace(/_/g, " ");
   }
@@ -92,7 +86,7 @@ export function mapBackendCaseToRecord(dto: BackendCaseResponse): CaseRecord {
     ? `Approved by ${dto.approved_by ?? "coordinator"} on ${dto.approved_at ?? "record"}.`
     : unresolvedBlocking.length > 0
     ? `${unresolvedBlocking.length} blocking item(s) must be resolved before approval.`
-    : "Review extracted summary, facts, and deadlines, then approve to continue to Permissions.";
+    : "Review extracted summary, facts, and deadlines, then approve so support can be chosen.";
 
   const extractionEvidence: string[] = [];
   for (const item of effective.confirmed_facts) {
@@ -146,8 +140,8 @@ export function mapBackendCaseToRecord(dto: BackendCaseResponse): CaseRecord {
       id: "review",
       label: "Coordinator review required",
       description: isApproved
-        ? `Approved for Stage 2 (${dto.approved_by ?? "coordinator"}).`
-        : "Human verification is mandatory before proceeding to Permissions.",
+        ? `Approved (${dto.approved_by ?? "coordinator"}).`
+        : "Human verification is mandatory before support can be chosen.",
       status: isApproved
         ? "completed"
         : unresolvedBlocking.length > 0
@@ -163,7 +157,7 @@ export function mapBackendCaseToRecord(dto: BackendCaseResponse): CaseRecord {
     );
   } else if (!isApproved) {
     blockingReasons.push(
-      '"Continue to Permissions" remains locked until the structured case is reviewed and approved.'
+      "Review and approve the structured case to continue to Choose Your Support."
     );
   }
 
@@ -308,226 +302,4 @@ export async function approveIntakeCase(
     }
   );
   return mapBackendCaseToRecord(dto);
-}
-
-// --- Stage 2: Permissions & Consent ---
-
-export async function fetchPermissionsWorkspace(
-  caseId: string,
-  signal?: AbortSignal
-): Promise<PermissionsWorkspaceData> {
-  return apiRequest<PermissionsWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/permissions`,
-    { method: "GET", signal }
-  );
-}
-
-export async function evaluatePermissionsPlan(
-  caseId: string,
-  signal?: AbortSignal
-): Promise<PermissionsWorkspaceData> {
-  return apiRequest<PermissionsWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/permissions/evaluate`,
-    { method: "POST", body: {}, signal }
-  );
-}
-
-export async function requestStudentConsent(
-  caseId: string,
-  departmentIds?: string[],
-  signal?: AbortSignal
-): Promise<PermissionsWorkspaceData> {
-  return apiRequest<PermissionsWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/permissions/request-consent`,
-    { method: "POST", body: { departmentIds }, signal }
-  );
-}
-
-export async function requestConsentClarification(
-  caseId: string,
-  message: string,
-  signal?: AbortSignal
-): Promise<PermissionsWorkspaceData> {
-  return apiRequest<PermissionsWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/permissions/clarifications`,
-    { method: "POST", body: { message }, signal }
-  );
-}
-
-export async function requestDocumentFromStudent(
-  caseId: string,
-  documentTitle: string,
-  signal?: AbortSignal
-): Promise<PermissionsWorkspaceData> {
-  return apiRequest<PermissionsWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/permissions/document-requests`,
-    { method: "POST", body: { documentTitle }, signal }
-  );
-}
-
-export async function saveDepartmentReferralNote(
-  caseId: string,
-  departmentId: string,
-  coordinatorReferralNote: string,
-  signal?: AbortSignal
-): Promise<PermissionsWorkspaceData> {
-  return apiRequest<PermissionsWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/permissions/notes`,
-    {
-      method: "PATCH",
-      body: { departmentId, coordinatorReferralNote },
-      signal,
-    }
-  );
-}
-
-export async function uploadSupportingDocument(
-  caseId: string,
-  file: File,
-  signal?: AbortSignal
-): Promise<CaseDocumentItem> {
-  const formData = new FormData();
-  formData.append("file", file);
-  return apiRequest<CaseDocumentItem>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/permissions/documents`,
-    {
-      method: "POST",
-      body: formData,
-      isFormData: true,
-      signal,
-      timeoutMs: 30000,
-    }
-  );
-}
-
-export async function approvePermissionsPlan(
-  caseId: string,
-  signal?: AbortSignal
-): Promise<PermissionsWorkspaceData> {
-  return apiRequest<PermissionsWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/permissions/approve`,
-    { method: "POST", body: {}, signal }
-  );
-}
-
-// --- Stage 3: Intelligent Multi-Team Routing ---
-
-export async function fetchRoutingWorkspace(
-  caseId: string,
-  signal?: AbortSignal
-): Promise<RoutingWorkspaceData> {
-  return apiRequest<RoutingWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/routing`,
-    { method: "GET", signal }
-  );
-}
-
-export async function generateRoutingPlan(
-  caseId: string,
-  signal?: AbortSignal
-): Promise<RoutingWorkspaceData> {
-  return apiRequest<RoutingWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/routing/generate`,
-    { method: "POST", body: {}, signal, timeoutMs: 30000 }
-  );
-}
-
-export async function saveRoutingPlanDraft(
-  caseId: string,
-  planTasks: SupportPlanTask[],
-  signal?: AbortSignal
-): Promise<RoutingWorkspaceData> {
-  return apiRequest<RoutingWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/routing/plan`,
-    { method: "PATCH", body: { planTasks }, signal }
-  );
-}
-
-export async function approveRoutingPlan(
-  caseId: string,
-  signal?: AbortSignal
-): Promise<RoutingWorkspaceData> {
-  return apiRequest<RoutingWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/routing/approve`,
-    { method: "POST", body: {}, signal }
-  );
-}
-
-// --- Stage 4: Follow-Through & Resolution ---
-
-export async function fetchFollowThroughWorkspace(
-  caseId: string,
-  signal?: AbortSignal
-): Promise<FollowThroughWorkspaceData> {
-  return apiRequest<FollowThroughWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/follow-through`,
-    { method: "GET", signal }
-  );
-}
-
-export async function sendDepartmentReferral(
-  caseId: string,
-  handoffId: string,
-  signal?: AbortSignal
-): Promise<FollowThroughWorkspaceData> {
-  return apiRequest<FollowThroughWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/follow-through/handoffs/${encodeURIComponent(handoffId)}/send`,
-    { method: "POST", body: {}, signal }
-  );
-}
-
-export async function sendHandoffFollowUp(
-  caseId: string,
-  handoffId: string,
-  signal?: AbortSignal
-): Promise<FollowThroughWorkspaceData> {
-  return apiRequest<FollowThroughWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/follow-through/handoffs/${encodeURIComponent(handoffId)}/follow-up`,
-    { method: "POST", body: {}, signal }
-  );
-}
-
-export async function approveAlternativeRoutingProposal(
-  caseId: string,
-  handoffId: string,
-  proposalId: string,
-  signal?: AbortSignal
-): Promise<FollowThroughWorkspaceData> {
-  return apiRequest<FollowThroughWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/follow-through/handoffs/${encodeURIComponent(handoffId)}/alternative-routing`,
-    { method: "POST", body: { proposalId }, signal }
-  );
-}
-
-export async function sendCommunicationEmail(
-  caseId: string,
-  emailId: string,
-  signal?: AbortSignal
-): Promise<EmailDispatchRecord> {
-  return apiRequest<EmailDispatchRecord>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/follow-through/emails/${encodeURIComponent(emailId)}/send`,
-    { method: "POST", body: {}, signal }
-  );
-}
-
-export async function updateResolutionReportDraft(
-  caseId: string,
-  draft: Partial<ResolutionReportDraft>,
-  signal?: AbortSignal
-): Promise<FollowThroughWorkspaceData> {
-  return apiRequest<FollowThroughWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/follow-through/resolution-report`,
-    { method: "PATCH", body: draft, signal }
-  );
-}
-
-export async function approveCaseClosure(
-  caseId: string,
-  outcomeNotes: string,
-  signal?: AbortSignal
-): Promise<FollowThroughWorkspaceData> {
-  return apiRequest<FollowThroughWorkspaceData>(
-    `/api/v1/cases/${encodeURIComponent(caseId)}/follow-through/close`,
-    { method: "POST", body: { outcomeNotes }, signal }
-  );
 }

@@ -39,6 +39,19 @@ def _sanitize_provider_message(exc: Exception) -> str:
     sanitized = re.sub(r"\s+", " ", sanitized).strip()
     return sanitized[:240]
 
+
+
+def _retry_after_seconds(exc: Exception, limit: float) -> float:
+    """The provider's requested pause, or 0 when it is missing or longer than `limit`."""
+    headers = getattr(getattr(exc, "response", None), "headers", None) or {}
+    try:
+        seconds = float(headers.get("retry-after", 0))
+    except (TypeError, ValueError):
+        return 0.0
+    # The extra second avoids arriving just before the provider's window reopens.
+    return seconds + 1 if 0 < seconds <= limit else 0.0
+
+
 _SYSTEM_PROMPT_TEMPLATE = """You are the LOOPBACK Intake Agent (prompt_version={prompt_version}).
 Your task is to extract a strictly evidence-grounded structured intake record from an untrusted
 student concern message enclosed in <student_query> tags.
@@ -82,6 +95,9 @@ class ExtractionOutcome:
 class GroqIntakeService:
     """Dedicated service invoking AsyncGroq with strict JSON Schema structured outputs."""
 
+    # Longest provider-requested pause worth waiting for, in seconds.
+    _rate_limit_wait: float = 0.0
+
     def __init__(
         self,
         settings: Settings,
@@ -118,6 +134,8 @@ class GroqIntakeService:
         client: AsyncGroq,
         model_name: str,
         messages: list[dict[str, str]],
+        schema_name: str = "student_case_intake_extraction",
+        schema: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         max_attempts = max(1, self._settings.llm_max_retries + 1)
         last_error: Exception | None = None
@@ -131,9 +149,9 @@ class GroqIntakeService:
                     response_format={
                         "type": "json_schema",
                         "json_schema": {
-                            "name": "student_case_intake_extraction",
+                            "name": schema_name,
                             "strict": True,
-                            "schema": EXTRACTION_JSON_SCHEMA,
+                            "schema": schema or EXTRACTION_JSON_SCHEMA,
                         },
                     },
                 )
@@ -197,7 +215,8 @@ class GroqIntakeService:
                     _sanitize_provider_message(exc),
                 )
                 if attempt < max_attempts:
-                    await asyncio.sleep(0.35 * attempt)
+                    pause = _retry_after_seconds(exc, self._rate_limit_wait)
+                    await asyncio.sleep(max(0.35 * attempt, pause))
                     continue
                 raise AppError(
                     code="llm_unavailable",

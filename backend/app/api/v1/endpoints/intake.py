@@ -12,6 +12,7 @@ from app.schemas.intake import (
     ApproveCaseRequest,
     CaseResponse,
     CaseReviewRequest,
+    CaseSummaryListItem,
     ClarificationRequestCreate,
     ClarificationRequestResponse,
     IntakeRequest,
@@ -20,6 +21,7 @@ from app.services.groq_intake import GroqIntakeService
 from app.services.intake_workflow import (
     approve_intake_case,
     create_intake_case,
+    list_cases,
     record_clarification_request,
     retrieve_case,
     save_case_review,
@@ -58,6 +60,17 @@ async def submit_intake(
     if is_replay:
         response.status_code = status.HTTP_200_OK
     return case_response
+
+
+@router.get(
+    "/cases",
+    response_model=list[CaseSummaryListItem],
+    summary="List persisted student support cases for the workspace selector",
+)
+async def get_cases(
+    session: AsyncSession = Depends(get_db_session),
+) -> list[CaseSummaryListItem]:
+    return await list_cases(session=session)
 
 
 @router.get(

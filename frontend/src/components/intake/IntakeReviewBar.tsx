@@ -51,12 +51,12 @@ export function IntakeReviewBar({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
         <div className="flex flex-col gap-1">
           <h2 className="font-headline text-headline-sm text-on-surface">
-            Coordinator review &amp; stage handoff
+            Coordinator review &amp; approval
           </h2>
           <p className="font-body text-body-sm text-on-surface-variant">
             {blockingReasons.length > 0
               ? blockingReasons.join(" ")
-              : '"Continue to Permissions" remains locked until the structured case is reviewed and approved.'}
+              : "Review and approve the structured case to continue to Choose Your Support."}
           </p>
         </div>
 
@@ -135,7 +135,7 @@ export function IntakeReviewBar({
             }
             className="inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50 disabled:pointer-events-none"
           >
-            <span>Continue to Permissions</span>
+            <span>Continue to Choose Your Support</span>
             <span className="material-symbols-outlined text-body-md" aria-hidden="true">
               arrow_forward
             </span>

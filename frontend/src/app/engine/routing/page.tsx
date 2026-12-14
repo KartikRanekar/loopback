@@ -1,6 +1,6 @@
 import React from "react";
-import { RoutingWorkspace } from "@/components/routing/RoutingWorkspace";
+import { SupportRoadmap } from "@/components/journey/SupportRoadmap";
 
 export default function RoutingPage() {
-  return <RoutingWorkspace />;
+  return <SupportRoadmap />;
 }

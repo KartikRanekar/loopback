@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import status
 from sqlalchemy import select
@@ -19,6 +19,7 @@ from app.schemas.intake import (
     CaseActivityResponse,
     CaseResponse,
     CaseReviewRequest,
+    CaseSummaryListItem,
     ClarificationRequestCreate,
     ClarificationRequestResponse,
     IntakeExtractionResult,
@@ -194,6 +195,7 @@ async def create_intake_case(
         model_name=outcome.model_name,
         prompt_version=outcome.prompt_version,
         idempotency_key=effective_idempotency_key,
+        student_email=payload.student_email,
     )
 
     created_activity = CaseActivity(
@@ -536,3 +538,51 @@ async def approve_intake_case(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         )
     return _serialize_case(approved_case)
+
+
+_STATUS_LABELS: dict[str, str] = {
+    "extracted": "Extracted",
+    "in_review": "In Review",
+    "awaiting_clarification": "Awaiting Clarification",
+    "approved_for_feature_02": "Ready for support",
+}
+
+
+async def list_cases(session: AsyncSession) -> list[CaseSummaryListItem]:
+    """Return persisted cases ordered by most recently updated for workspace selection."""
+    try:
+        res = await session.execute(
+            select(Case).order_by(Case.updated_at.desc(), Case.created_at.desc())
+        )
+        cases = list(res.scalars().all())
+    except SQLAlchemyError as exc:
+        raise AppError(
+            code="database_unavailable",
+            message="Unable to load cases list.",
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        ) from exc
+
+    summaries: list[CaseSummaryListItem] = []
+    for case in cases:
+        effective = case.reviewed_data or case.extracted_data or {}
+        summary_text = str(effective.get("problem_summary") or "").strip()
+        title = (
+            summary_text[:96] + ("..." if len(summary_text) > 96 else "")
+            if summary_text
+            else None
+        )
+        stage: Literal["intake", "permissions", "routing", "follow-through"] = (
+            "permissions" if case.status == "approved_for_feature_02" else "intake"
+        )
+        summaries.append(
+            CaseSummaryListItem(
+                caseId=case.id,
+                title=title,
+                statusLabel=_STATUS_LABELS.get(
+                    case.status, case.status.replace("_", " ").title()
+                ),
+                currentStage=stage,
+                updatedAt=case.updated_at,
+            )
+        )
+    return summaries

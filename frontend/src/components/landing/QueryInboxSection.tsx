@@ -17,6 +17,7 @@ const MIN_LENGTH = 15;
 export function QueryInboxSection({ textareaRef }: QueryInboxSectionProps) {
   const router = useRouter();
   const [concernText, setConcernText] = useState("");
+  const [studentEmail, setStudentEmail] = useState("");
   const [validationError, setValidationError] = useState<string | null>(null);
   const [submissionState, setSubmissionState] = useState<
     "idle" | "loading" | "success" | "error"
@@ -57,7 +58,13 @@ export function QueryInboxSection({ textareaRef }: QueryInboxSectionProps) {
     setSubmissionState("loading");
 
     try {
-      const response = await createCase({ query: trimmed }, controller.signal);
+      const response = await createCase(
+        {
+          query: trimmed,
+          ...(studentEmail.trim() ? { student_email: studentEmail.trim() } : {}),
+        },
+        controller.signal
+      );
       if (!response || typeof response.caseId !== "string" || !response.caseId.trim()) {
         throw new Error(
           "Case creation response did not include a valid case identifier."
@@ -170,6 +177,30 @@ export function QueryInboxSection({ textareaRef }: QueryInboxSectionProps) {
               ) : null}
             </div>
 
+            <div className="flex flex-col gap-gutter-sm">
+              <label
+                htmlFor="student-email-input"
+                className="font-label text-label-md text-on-surface"
+              >
+                Student email (optional)
+              </label>
+              <input
+                id="student-email-input"
+                type="email"
+                autoComplete="email"
+                value={studentEmail}
+                onChange={(event) => setStudentEmail(event.target.value)}
+                aria-describedby="student-email-hint"
+                className="w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface focus:bg-surface-container-lowest focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              />
+              <p
+                id="student-email-hint"
+                className="font-body text-body-sm text-on-surface-variant"
+              >
+                Used only to send the support summary when the student asks for it.
+              </p>
+            </div>
+
             <div
               id="query-privacy-guidance"
               className="flex items-start gap-gutter-sm rounded-md bg-secondary-container border border-outline-variant px-gutter-md py-3.5"
@@ -182,8 +213,8 @@ export function QueryInboxSection({ textareaRef }: QueryInboxSectionProps) {
               </span>
               <p className="font-body text-body-sm text-on-secondary-container text-pretty">
                 Share only the information necessary to initiate the case. Departmental
-                sharing remains restricted until the student&apos;s permissions are
-                verified.
+                sharing happens only after the student approves it, one department at a
+                time.
               </p>
             </div>
 

@@ -1,6 +1,6 @@
 import React from "react";
-import { FollowThroughWorkspace } from "@/components/follow-through/FollowThroughWorkspace";
+import { CaseTimeline } from "@/components/journey/CaseTimeline";
 
 export default function FollowThroughPage() {
-  return <FollowThroughWorkspace />;
+  return <CaseTimeline />;
 }

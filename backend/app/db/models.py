@@ -46,6 +46,7 @@ class Case(Base):
         CheckConstraint("char_length(trim(original_query)) > 0", name="ck_cases_non_empty_query"),
         Index("ix_cases_status", "status"),
         Index("ix_cases_created_at", "created_at"),
+        Index("ix_cases_student_actor_id", "student_actor_id"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -82,6 +83,10 @@ class Case(Base):
         DateTime(timezone=True), nullable=True
     )
     approved_by: Mapped[str | None] = mapped_column(String(128), nullable=True)
+
+    # Where the final summary is emailed, and which signed-in student owns the case.
+    student_email: Mapped[str | None] = mapped_column(String(320), nullable=True)
+    student_actor_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
 
     activities: Mapped[list[CaseActivity]] = relationship(
         back_populates="case",
@@ -175,3 +180,35 @@ class CaseClarificationRequest(Base):
     )
 
     case: Mapped[Case] = relationship(back_populates="clarification_requests")
+
+
+from app.db.models_consent import (  # noqa: E402, F401
+    CaseDocument,
+    Consent,
+    ConsentAuditHistory,
+    ConsentScope,
+    Department,
+    DepartmentAccessRule,
+    InstitutionalPolicy,
+    SharingPlan,
+    SharingPlanItem,
+)
+from app.db.models_follow_through import (  # noqa: E402, F401
+    AlternativeRoutingProposal,
+    CaseOutcome,
+    CommunicationRecord,
+    DepartmentalHandoff,
+)
+from app.db.models_journey import (  # noqa: E402, F401
+    JourneyAction,
+    JourneyActionUpdate,
+    JourneyEmailDelivery,
+    JourneyOutcome,
+    JourneyRoadmap,
+    JourneySharingDepartment,
+    JourneySharingPlan,
+)
+from app.db.models_routing import (  # noqa: E402, F401
+    SupportPlan,
+    SupportPlanTask,
+)

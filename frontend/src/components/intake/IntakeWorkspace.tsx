@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { CaseStateNotice } from "@/components/layout/CaseStateNotice";
 import { useEngineHelpPanel } from "@/components/layout/EngineShell";
 import { HelpGuidanceCallout } from "@/components/layout/HelpGuidanceCallout";
+import { StudentContactCard } from "@/components/intake/StudentContactCard";
 import { StageStepper } from "@/components/layout/StageStepper";
 import { ConfirmationDialog } from "@/components/shared/ConfirmationDialog";
 import type { BannerTone } from "@/components/shared/FeedbackBanner";
@@ -252,7 +253,7 @@ export function IntakeWorkspace() {
       setActionFeedback({
         tone: "success",
         message:
-          "Clarification request recorded in database (no email dispatched in Stage 1).",
+          "Clarification request recorded in database (no email was sent).",
       });
     } catch (error) {
       setActionFeedback({
@@ -335,7 +336,7 @@ export function IntakeWorkspace() {
       setApprovalNote("");
       setActionFeedback({
         tone: "success",
-        message: "Structured case approved. You may proceed to Permissions.",
+        message: "Structured case approved. You can continue to Choose Your Support.",
       });
     } catch (error) {
       setApproveConfirmOpen(false);
@@ -373,7 +374,7 @@ export function IntakeWorkspace() {
         open={helpOpen}
         icon="info"
         title="Coordinator verification rules"
-        body="Facts explicitly stated by the student are separated from AI-extracted interpretations. Review all interpretations, resolve or flag missing information, and approve the structured case before continuing to Permissions."
+        body="Facts explicitly stated by the student are separated from AI-extracted interpretations. Review all interpretations, resolve or flag missing information, and approve the structured case before continuing to Choose Your Support."
         onClose={() => setHelpOpen(false)}
       />
 
@@ -449,6 +450,8 @@ export function IntakeWorkspace() {
         </div>
       </div>
 
+      {caseRecord ? <StudentContactCard caseId={caseRecord.caseId} /> : null}
+
       <IntakeReviewBar
         hasCase={hasValidCase}
         isBusy={isMutating || isAnalyzing}
@@ -473,7 +476,7 @@ export function IntakeWorkspace() {
       <ConfirmationDialog
         open={approveConfirmOpen}
         title="Approve structured case?"
-        description="Confirm that you have reviewed the student-stated facts, verified AI-extracted interpretations, and addressed any blocking clarification requirements before unlocking Permissions."
+        description="Confirm that you have reviewed the student-stated facts, verified AI-extracted interpretations, and addressed any blocking clarification requirements before support can be chosen."
         confirmLabel="Confirm & Approve Case"
         isSubmitting={isMutating}
         onCancel={() => setApproveConfirmOpen(false)}

@@ -97,7 +97,7 @@ export default function EngineSettingsPage() {
                   <span>
                     {casesListError.message} See{" "}
                     <code className="font-mono text-xs">frontend/docs/API_CONTRACT.md</code>{" "}
-                    for required case, consent, routing, and follow-through contracts.
+                    for the required endpoints.
                   </span>
                 ) : (
                   "Case listing endpoint responded."
@@ -119,12 +119,12 @@ export default function EngineSettingsPage() {
           </h2>
           <ul className="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
             <li className="p-3 rounded-md bg-surface border border-outline-variant">
-              Student consent must be recorded directly by the student; coordinators
-              cannot toggle or fabricate consent.
+              Only the student can approve sharing, one department at a time. Nobody
+              else can approve it for them.
             </li>
             <li className="p-3 rounded-md bg-surface border border-outline-variant">
-              Referrals, disclosures, and case closure require explicit coordinator
-              approval and backend confirmation.
+              Each department sees only the details the student approved for it, and only
+              departments can record their own progress.
             </li>
             <li className="p-3 rounded-md bg-surface border border-outline-variant">
               Zero fabricated operational data: missing backend endpoints display honest

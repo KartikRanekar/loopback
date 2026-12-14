@@ -29,7 +29,7 @@ const DEFAULT_STEPS: AgentActivityStep[] = [
   {
     id: "review",
     label: "Coordinator review required",
-    description: "Human verification is mandatory before proceeding to Permissions.",
+    description: "Human verification is mandatory before support can be chosen.",
     status: "idle",
   },
 ];
